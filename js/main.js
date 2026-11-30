@@ -249,7 +249,7 @@ const META_EN = {
       respaldo = document.createElement('img');
       respaldo.className = 'portada__imagen portada__video en-marcha';
       respaldo.setAttribute('data-paralaje', ''); respaldo.alt = ''; respaldo.setAttribute('aria-hidden', 'true');
-      respaldo.src = fuente.src.replace(/\.mp4(\?.*)?$/, '.webp');
+      respaldo.src = fuente.src.replace(/\.mp4(\?.*)?$/, '.webp$1');
       respaldo.style.transform = v.style.transform;
       v.after(respaldo); v.pause(); v.style.display = 'none';
     };

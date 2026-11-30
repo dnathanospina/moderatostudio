@@ -57,6 +57,8 @@ h1, h2, h3 { margin: 0; font-weight: 300; line-height: 1; }
 .portada__video::-webkit-media-controls-play-button,
 .portada__video::-webkit-media-controls-fullscreen-button { display: none !important; -webkit-appearance: none; opacity: 0 !important; }
 .portada { background-size: cover; background-position: center; }
+/* Sombra suave solo detrás del logotipo, para que se lea sobre los planos claros del vídeo (sin desenfoque) */
+.portada__marca { background: radial-gradient(ellipse 34% 26% at 50% 50%, color-mix(in srgb, var(--sombra) 62%, transparent) 0%, color-mix(in srgb, var(--sombra) 30%, transparent) 55%, transparent 100%); }
 .portada__marca { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; }
 .portada__marca .m { height: clamp(44px, 6vw, 64px); }
 .portada__marca .logotipo__texto { font-size: 15px; }
