@@ -13,11 +13,11 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Hanken+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../css/tokens.css?v=202611301300">
-  <link rel="stylesheet" href="../css/style.css?v=202611301300">
-  <link rel="stylesheet" href="../css/entregas.css?v=202611301300">
-  <link rel="stylesheet" href="../css/portafolio.css?v=202611301300">
-  <script src="portafolio.js?v=202611301300" defer></script>
+  <link rel="stylesheet" href="../css/tokens.css?v=202611301315">
+  <link rel="stylesheet" href="../css/style.css?v=202611301315">
+  <link rel="stylesheet" href="../css/entregas.css?v=202611301315">
+  <link rel="stylesheet" href="../css/portafolio.css?v=202611301315">
+  <script src="portafolio.js?v=202611301315" defer></script>
 
   <!--
     DATOS DEL PORTAFOLIO: lo único que se cambia.
@@ -36,15 +36,18 @@
   <script type="application/json" id="portafolio">
   {
     "piezas": [
-      { "tipo": "audiovideo",
+      { "tipo": "audiovideo", "src": "media/muestra-03.mp4", "poster": "media/muestra-03.jpg",
+        "titulo": { "es": "Solista y orquesta", "en": "Soloist and orchestra" },
+        "detalle": { "es": "Fragmento · varias cámaras", "en": "Excerpt · multiple cameras" } },
+      { "tipo": "audiovideo", "src": "media/muestra-02.mp4", "poster": "media/muestra-02.jpg",
         "titulo": { "es": "Recital de piano", "en": "Piano recital" },
-        "detalle": { "es": "Fragmento · sonido e imagen", "en": "Excerpt · sound and image" } },
-      { "tipo": "video",
-        "titulo": { "es": "Concierto con orquesta", "en": "Concert with orchestra" },
-        "detalle": { "es": "Fragmento · imagen", "en": "Excerpt · image" } },
-      { "tipo": "audio",
-        "titulo": { "es": "Piano de cola en sala", "en": "Grand piano in a hall" },
-        "detalle": { "es": "Fragmento · sonido", "en": "Excerpt · sound" } }
+        "detalle": { "es": "Fragmento · dos cámaras", "en": "Excerpt · two cameras" } },
+      { "tipo": "audiovideo", "src": "media/muestra-01.mp4", "poster": "media/muestra-01.jpg",
+        "titulo": { "es": "Recital de piano", "en": "Piano recital" },
+        "detalle": { "es": "Fragmento · plano general", "en": "Excerpt · wide shot" } },
+      { "tipo": "audiovideo", "src": "media/muestra-04.mp4", "poster": "media/muestra-04.jpg",
+        "titulo": { "es": "Ensemble de violonchelos", "en": "Cello ensemble" },
+        "detalle": { "es": "Fragmento · plano general", "en": "Excerpt · wide shot" } }
     ]
   }
   </script>
