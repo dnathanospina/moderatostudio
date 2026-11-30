@@ -16,7 +16,7 @@ Un sello de **ensayos audiovisuales**: piezas sobre lo que ocurre alrededor de u
 - `css/style.css` — Estilos de la web. `css/entregas.css` — estilos de las entregas. `css/portafolio.css` — estilos del portafolio.
 - `js/main.js` — Idioma ES/EN, carrusel y año. `entregas/entrega.js` — genera cada página de entrega.
 - `assets/marca/` — La M en vector (`m.svg` usa `currentColor`; `m-crema`, `m-sombra`, `m-laton`) e iconos de app.
-- `assets/img/` — Portada, fotogramas e imagen para compartir (`og-image.jpg`, 1200 × 630). Los `intro-*.jpg` (1920 × 1080) se sacaron del máster original de la intro de *Mientras nadie aplaude*, no de capturas; los `rodaje-*.jpg` y `atocha.jpg` son capturas de 800 px.
+- `assets/img/` — Portada, fotogramas e imagen para compartir (`og-image.jpg`, 1200 × 630). Los `intro-*.jpg` (sección Fotogramas) y los `ep3-*.jpg` (carrusel grande, Ep. III) son de 1920 × 1080 y se sacaron de los másteres originales de *Mientras nadie aplaude* (la intro y el episodio III en 4K), no de capturas; los `rodaje-*.jpg` y `atocha.jpg` son capturas de 800 px.
 - `assets/logos/` — Logos de la etapa anterior (verde). Ya no se usan; se conservan como archivo.
 
 ## Portada: vídeo de fondo (norma para todas las páginas)
@@ -50,6 +50,6 @@ El correo de contacto es **contacto@moderatostudio.com**: reenvío de Namecheap 
 ## Pendiente
 - Enviar desde contacto@moderatostudio.com en Gmail («Enviar como»), si se quiere responder con esa dirección.
 - Aviso legal y política de privacidad: requieren los datos del titular (nombre o razón social, NIF, domicilio). Añadir la página y su enlace en el pie.
-- Fotogramas en mayor resolución para el carrusel superior y los `rodaje-*.jpg` (capturas de 800 px); sacarlos de los másteres originales, como los `intro-*.jpg`.
+- Fotogramas en mayor resolución para los episodios I y II del carrusel superior y los `rodaje-*.jpg` (capturas de 800 px); sacarlos de los másteres originales, como los `intro-*.jpg`.
 - Vídeo de *Hortus conclusus* cuando se estrene; sección «Última obra» en la portada a partir de entonces.
 - Opción B de entregas (Cloudflare R2 con contraseña), si se elige.
