@@ -218,5 +218,16 @@ const META_EN = {
     pintar();
   }
 
+  /* Portada: el vídeo de fondo (mashup en bucle). Quieto si se pide menos movimiento; en pausa fuera de pantalla */
+  document.querySelectorAll('[data-fondo-video]').forEach(v => {
+    v.muted = true;
+    if (quieto) { v.removeAttribute('autoplay'); v.pause(); return; }
+    const reproducir = () => { const p = v.play(); if (p && p.catch) p.catch(() => {}); };
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(([en]) => { en.isIntersecting ? reproducir() : v.pause(); }).observe(v);
+    } else { reproducir(); }
+    document.addEventListener('visibilitychange', () => { if (!document.hidden) reproducir(); });
+  });
+
   document.querySelectorAll('[data-anio]').forEach(el => { el.textContent = new Date().getFullYear(); });
 })();

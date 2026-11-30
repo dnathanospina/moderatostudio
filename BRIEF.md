@@ -7,7 +7,7 @@ Diseño de referencia: lienzo *Moderato Studio — paquete completo para revisi�
 Un sello de **ensayos audiovisuales**: piezas sobre lo que ocurre alrededor de una obra musical (el estudio, los lugares, los libros), escritas antes de rodar y filmadas con calidad de cine. No es una agencia: la web es un catálogo de obras. **Sin servicios ni precios.** La marca no se liga a una persona.
 
 ## Estructura
-- `index.html` — Portada a pantalla completa (fotograma desenfocado + logotipo) · Conoce Moderato · carrusel de fotogramas · Obras (lista con números romanos) · pie crema con contacto.
+- `index.html` — Portada a pantalla completa (vídeo de fondo + logotipo) · Conoce Moderato · carrusel de fotogramas · Obras (lista con números romanos) · pie crema con contacto.
 - `obras/hortus-conclusus.html` — Página de obra (Mod. I, título provisional, en investigación). Cuando haya vídeo, sustituir el bloque `.obra-video__cine` por el reproductor de YouTube (barras 2,39:1).
 - `entregas/` — Entregas privadas a clientes (opción A, Google Drive). Ver `entregas/README.md`. No se indexan (`noindex` + `robots.txt`) ni aparecen en el menú.
 - `portafolio/` — Portafolio privado «Escucha · Moderato» (solo por enlace, `noindex`, fuera del menú y excluido en `robots.txt`): muestras de *Audio y vídeo* y de *Audio*, con la estética de la portada. Sin nombres, repertorio ni precios. Ver `portafolio/README.md`. Estilos en `css/portafolio.css`; inglés en `js/main.js` (claves `porta.*`).
@@ -18,6 +18,14 @@ Un sello de **ensayos audiovisuales**: piezas sobre lo que ocurre alrededor de u
 - `assets/marca/` — La M en vector (`m.svg` usa `currentColor`; `m-crema`, `m-sombra`, `m-laton`) e iconos de app.
 - `assets/img/` — Portada, fotogramas e imagen para compartir (`og-image.jpg`, 1200 × 630).
 - `assets/logos/` — Logos de la etapa anterior (verde). Ya no se usan; se conservan como archivo.
+
+## Portada: vídeo de fondo (norma para todas las páginas)
+La portada de cualquier página nueva empieza con el **vídeo de fondo** y la M encima: un mashup de las muestras de vídeo del portafolio, desenfocado, oscurecido y desaturado, **en bucle continuo** (fundidos de 1,5 s, sin cortes bruscos), sin sonido.
+- Archivos: `assets/video/portada-fondo.mp4` (960 × 540, H.264, ~27 s, ~360 KB) y su póster `assets/img/portada-fondo.jpg` (primer fotograma).
+- El desenfoque y el oscurecido van **dentro del vídeo** (no con `filter` de CSS), para que no pese en móviles.
+- Marcado: `<video class="portada__imagen portada__video" data-paralaje data-fondo-video autoplay muted loop playsinline preload="auto" poster="…/portada-fondo.jpg" aria-hidden="true">`. `js/main.js` lo pausa fuera de pantalla y lo deja quieto (póster) con «reducir movimiento».
+- Para regenerarlo con más muestras: cortar 4–6 s de cada una, `scale=960:540`, `gblur=sigma=26`, `eq=saturation=0.6`, curvas que bajen las luces (blanco ≈ 0,56) y unir con `xfade=fade` de 1,5 s; el último fragmento debe fundir con el inicio del primero para que el bucle no se note.
+- Usado en `index.html` y `portafolio/index.html`. `assets/img/portada.jpg` queda como archivo.
 
 ## Caché
 Los enlaces a CSS y JS llevan `?v=AAAAMMDDHHMM`. **Al cambiar un CSS o JS, actualizar ese número en todas las páginas**; si no, móviles y tablets siguen usando la versión guardada.

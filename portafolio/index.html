@@ -13,11 +13,11 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Hanken+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../css/tokens.css?v=202611301500">
-  <link rel="stylesheet" href="../css/style.css?v=202611301500">
-  <link rel="stylesheet" href="../css/portafolio.css?v=202611301500">
-  <script src="../js/main.js?v=202611301500" defer></script>
-  <script src="portafolio.js?v=202611301500" defer></script>
+  <link rel="stylesheet" href="../css/tokens.css?v=202611301600">
+  <link rel="stylesheet" href="../css/style.css?v=202611301600">
+  <link rel="stylesheet" href="../css/portafolio.css?v=202611301600">
+  <script src="../js/main.js?v=202611301600" defer></script>
+  <script src="portafolio.js?v=202611301600" defer></script>
   <script>document.documentElement.classList.add('js')</script>
   <!--
     Portafolio privado: solo se llega por enlace (noindex y fuera del menú de la web).
@@ -46,7 +46,9 @@
 
   <main>
     <section class="portada" aria-label="Portada" data-i18n-attr="aria-label:portada.aria">
-      <img class="portada__imagen" data-paralaje src="media/portada.jpg" alt="" width="1600" height="900">
+      <video class="portada__imagen portada__video" data-paralaje data-fondo-video autoplay muted loop playsinline preload="auto" poster="../assets/img/portada-fondo.jpg" aria-hidden="true" disablepictureinpicture>
+        <source src="../assets/video/portada-fondo.mp4" type="video/mp4">
+      </video>
       <div class="portada__marca" data-desvanecer>
         <h1 class="logotipo">
           <img class="m" src="../assets/marca/m-crema.svg" alt="" width="1223" height="466">
