@@ -306,4 +306,11 @@
       pedirClave(lang);
     }
   }
+
+  /* Portada: vídeo de fondo en bucle; quieto (póster) si se pide reducir movimiento */
+  document.querySelectorAll('[data-fondo-video]').forEach(v => {
+    v.muted = true;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) { v.removeAttribute('autoplay'); v.pause(); return; }
+    const p = v.play(); if (p && p.catch) p.catch(() => {});
+  });
 })();

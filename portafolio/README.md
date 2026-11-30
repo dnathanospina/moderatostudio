@@ -9,7 +9,7 @@ Muestra trabajos de grabación para clientes **sin nombres de intérpretes, sin 
 Usa las mismas piezas que la portada (`css/style.css`), más `css/portafolio.css`:
 
 1. **Cabecera** transparente: la M (enlace a la portada) a la izquierda; menú *Audio y vídeo · Audio · Contacto · EN* en una sola línea. En móvil (≤ 640 px) «Audio y vídeo» se acorta a «Vídeo».
-2. **Portada** a pantalla completa: fotograma muy desenfocado y oscurecido (`media/portada.jpg`) con el logotipo y el mismo efecto de paralaje.
+2. **Portada** a pantalla completa: el vídeo de fondo común a toda la web (`../assets/video/portada-fondo.mp4`, ver `BRIEF.md`) con el logotipo y el mismo efecto de paralaje.
 3. **«Escucha · M · Moderato»**: texto centrado, como «Conoce · M · Moderato», con la nota de privacidad.
 4. **Audio y vídeo**: una muestra grande y tres debajo (una columna en móvil). Pies en Cormorant cursiva.
 5. **Audio**: lista como la de *Obras* (números romanos), con línea de progreso latón y el aro como botón de reproducir.
@@ -22,7 +22,7 @@ Usa las mismas piezas que la portada (`css/style.css`), más `css/portafolio.css
 - `portafolio.js` — reproductor de las pistas de audio y «solo suena una muestra a la vez».
 - `../css/portafolio.css` — estilos propios.
 - `../js/main.js` — idioma, aparición al desplazarse y paralaje. El inglés de esta página está en las claves `porta.*` y en `META_EN.portafolio`.
-- `media/` — `muestra-01…04.mp4` (+ `.jpg` de póster), `muestra-05.m4a` y `muestra-06.m4a`, `portada.jpg`.
+- `media/` — `muestra-01…04.mp4` (+ `.jpg` de póster), `muestra-05.m4a` y `muestra-06.m4a`; `portada.jpg` (antigua portada, ya no se usa).
 
 ## Añadir o cambiar una muestra
 
