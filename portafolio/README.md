@@ -22,7 +22,7 @@ Usa las mismas piezas que la portada (`css/style.css`), más `css/portafolio.css
 - `portafolio.js` — reproductor de las pistas de audio y «solo suena una muestra a la vez».
 - `../css/portafolio.css` — estilos propios.
 - `../js/main.js` — idioma, aparición al desplazarse y paralaje. El inglés de esta página está en las claves `porta.*` y en `META_EN.portafolio`.
-- `media/` — `muestra-01…04.mp4` (+ `.jpg` de póster), `muestra-05.m4a` y `muestra-06.m4a`; `portada.jpg` (antigua portada, ya no se usa).
+- `media/` — `muestra-01…04.mp4` (+ `.jpg` de póster), `muestra-05.m4a` (el piano, `muestra-06`, se retiró el 30/11/2026; se puede recuperar del historial de git); `portada.jpg` (antigua portada, ya no se usa).
 
 ## Añadir o cambiar una muestra
 
