@@ -3,7 +3,7 @@
    Todo el texto se inserta como texto (nunca como HTML). */
 
 (function () {
-  const CORREO = 'moderatostudio.es@gmail.com';
+  const CORREO = 'contacto@moderatostudio.com';
   const INSTAGRAM = 'https://www.instagram.com/moderato.studio/';
 
   const T = {

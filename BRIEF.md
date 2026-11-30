@@ -35,7 +35,7 @@ El español está en el HTML. Cada texto traducible lleva `data-i18n="clave"` (o
 Cormorant Garamond (títulos y texto) y Hanken Grotesk (logotipo, etiquetas, datos), desde Google Fonts. Base oscura (sombra) con texto crema; el pie en crema; el latón solo en líneas finas y aros. Títulos de obra siempre en cursiva; numeración en romanos; etiquetas en minúsculas normales (nunca mayúsculas espaciadas).
 
 ## Contacto
-El correo de contacto es **contacto@moderatostudio.com**: reenvío de Namecheap (Redirect Email) hacia moderatostudio.es@gmail.com, con MX y SPF de Namecheap ya activos. Aparece en `index.html`, `obras/*.html`, `entregas/plantilla/index.html` y `entregas/entrega.js`.
+El correo de contacto es **contacto@moderatostudio.com**: reenvío de Namecheap (Redirect Email) hacia moderatostudio.es@gmail.com, con MX y SPF de Namecheap ya activos. Aparece en `index.html`, `obras/*.html`, `entregas/plantilla/index.html`, `entregas/entrega.js` y `portafolio/`.
 
 ## Pendiente
 - Enviar desde contacto@moderatostudio.com en Gmail («Enviar como»), si se quiere responder con esa dirección.
