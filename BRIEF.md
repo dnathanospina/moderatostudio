@@ -16,7 +16,7 @@ Un sello de **ensayos audiovisuales**: piezas sobre lo que ocurre alrededor de u
 - `css/style.css` — Estilos de la web. `css/entregas.css` — estilos de las entregas. `css/portafolio.css` — estilos del portafolio.
 - `js/main.js` — Idioma ES/EN, carrusel y año. `entregas/entrega.js` — genera cada página de entrega.
 - `assets/marca/` — La M en vector (`m.svg` usa `currentColor`; `m-crema`, `m-sombra`, `m-laton`) e iconos de app.
-- `assets/img/` — Portada, fotogramas e imagen para compartir (`og-image.jpg`, 1200 × 630). Los `intro-*.jpg` (sección Fotogramas) y los `ep3-*.jpg` (carrusel grande, Ep. III) son de 1920 × 1080 y se sacaron de los másteres originales de *Mientras nadie aplaude* (la intro y el episodio III en 4K), no de capturas; los `rodaje-*.jpg` y `atocha.jpg` son capturas de 800 px.
+- `assets/img/` — Portada, fotogramas e imagen para compartir (`og-image.jpg`, 1200 × 630). Los `intro-*.jpg` (sección Fotogramas) y los `ep3-*.jpg` (carrusel grande, Ep. III: un fotograma por plano, el abierto y un retrato de cada uno) son de 1920 × 1080 y se sacaron de los másteres originales de *Mientras nadie aplaude* (la intro y el episodio III en 4K), no de capturas; los `rodaje-*.jpg` y `atocha.jpg` son capturas de 800 px.
 - `assets/logos/` — Logos de la etapa anterior (verde). Ya no se usan; se conservan como archivo.
 
 ## Portada: vídeo de fondo (norma para todas las páginas)
