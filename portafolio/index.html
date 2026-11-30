@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Portafolio · Moderato Studio</title>
+  <meta name="description" content="Muestras de grabación de audio y vídeo de Moderato Studio.">
+  <meta name="theme-color" content="#1E1B18">
+  <link rel="icon" href="../favicon.ico" sizes="any">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Hanken+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/tokens.css?v=202611301230">
+  <link rel="stylesheet" href="../css/style.css?v=202611301230">
+  <link rel="stylesheet" href="../css/entregas.css?v=202611301230">
+  <link rel="stylesheet" href="../css/portafolio.css?v=202611301230">
+  <script src="portafolio.js?v=202611301230" defer></script>
+
+  <!--
+    DATOS DEL PORTAFOLIO: lo único que se cambia.
+    Cada pieza:
+    - tipo: "audiovideo" (sonido e imagen), "video" (solo imagen) o "audio" (solo sonido).
+      Las piezas se agrupan por tipo en ese orden; un tipo sin piezas no se muestra.
+    - titulo / detalle: texto genérico, SIN nombres de personas ni repertorio. Puede ser
+      un texto o { "es": "…", "en": "…" }.
+    - src: archivo en portafolio/media/ (fragmento ya recortado, sin metadatos). Es la opción recomendada.
+    - poster: imagen fija del vídeo (opcional).
+    - inicio / fin: segundos. Si se indican, solo se reproduce ese tramo del archivo.
+    - drive: ID de Google Drive, solo si no hay "src". Ojo: el reproductor de Drive muestra
+      el nombre del archivo y deja ver el vídeo entero.
+    - Sin "src" ni "drive", la pieza aparece como «Muestra en preparación».
+  -->
+  <script type="application/json" id="portafolio">
+  {
+    "piezas": [
+      { "tipo": "audiovideo",
+        "titulo": { "es": "Recital de piano", "en": "Piano recital" },
+        "detalle": { "es": "Fragmento · sonido e imagen", "en": "Excerpt · sound and image" } },
+      { "tipo": "video",
+        "titulo": { "es": "Concierto con orquesta", "en": "Concert with orchestra" },
+        "detalle": { "es": "Fragmento · imagen", "en": "Excerpt · image" } },
+      { "tipo": "audio",
+        "titulo": { "es": "Piano de cola en sala", "en": "Grand piano in a hall" },
+        "detalle": { "es": "Fragmento · sonido", "en": "Excerpt · sound" } }
+    ]
+  }
+  </script>
+</head>
+<body data-page="portafolio">
+
+  <header class="cabecera cabecera--fija">
+    <div class="contenedor">
+      <a class="logotipo" href="https://moderatostudio.com" aria-label="Moderato Studio">
+        <img class="m" src="../assets/marca/m-crema.svg" alt="" width="1223" height="466">
+        <span class="logotipo__texto">MODERATO<br>STUDIO</span>
+      </a>
+      <div class="nav etiqueta">
+        <span data-t="privada">Portafolio · acceso por enlace</span>
+        <span class="nav__sep" aria-hidden="true"></span>
+        <button type="button" class="idioma" data-idioma-porta>EN</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="contenido-portafolio">
+    <noscript><p class="contenedor">Activa JavaScript para ver el portafolio, o escríbenos a moderatostudio.es@gmail.com.</p></noscript>
+  </main>
+
+  <footer class="pie">
+    <img class="pie__marca-agua" src="../assets/marca/m-sombra.svg" alt="" aria-hidden="true" width="1223" height="466">
+    <div class="contenedor">
+      <div class="pie__fila">
+        <div class="pie__enlaces">
+          <div class="pie__redes">
+            <a href="https://www.instagram.com/moderato.studio/">Instagram</a>
+            <a href="https://www.youtube.com/@es.moderatostudio">YouTube</a>
+            <a class="pie__correo" href="mailto:moderatostudio.es@gmail.com">moderatostudio.es@gmail.com</a>
+          </div>
+        </div>
+        <a class="logotipo" href="https://moderatostudio.com" aria-label="Moderato Studio">
+          <img class="m" src="../assets/marca/m-sombra.svg" alt="" width="1223" height="466">
+          <span class="logotipo__texto">MODERATO<br>STUDIO</span>
+        </a>
+        <span class="pie__lema" data-t="lema">Compuesto en tempo moderato</span>
+      </div>
+      <div class="pie__legal"><span>© 2026 Moderato Studio · Madrid</span></div>
+    </div>
+  </footer>
+
+</body>
+</html>
