@@ -35,8 +35,6 @@ h1, h2, h3 { margin: 0; font-weight: 300; line-height: 1; }
 .cabecera .contenedor { display: flex; align-items: center; justify-content: space-between; gap: 24px; padding-block: 32px; font-size: 17px; }
 .cabecera--fija { position: static; }
 .cabecera .m { height: 36px; }
-.cabecera__inicio { display: inline-flex; align-items: center; min-height: 44px; }
-.cabecera__inicio .m { height: 30px; }
 .nav { display: flex; align-items: center; gap: 16px; }
 .nav__sep { width: 1px; height: 16px; background: var(--gris-pie); }
 .idioma { background: none; border: 0; padding: 0; color: inherit; font: inherit; cursor: pointer; min-height: 44px; }
@@ -162,7 +160,6 @@ h1, h2, h3 { margin: 0; font-weight: 300; line-height: 1; }
 .carrusel__pista.arrastrando img { pointer-events: none; }
 
 @media (max-width: 640px) {
-  .cabecera__inicio .m { height: 24px; }
   .conoce__titulo { justify-content: center; }
   .obra-fila { padding-inline: 0; }
   .pie__fila { flex-direction: column; align-items: flex-start; }
