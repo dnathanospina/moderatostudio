@@ -34,10 +34,10 @@ El español está en el HTML. Cada texto traducible lleva `data-i18n="clave"` (o
 Cormorant Garamond (títulos y texto) y Hanken Grotesk (logotipo, etiquetas, datos), desde Google Fonts. Base oscura (sombra) con texto crema; el pie en crema; el latón solo en líneas finas y aros. Títulos de obra siempre en cursiva; numeración en romanos; etiquetas en minúsculas normales (nunca mayúsculas espaciadas).
 
 ## Contacto
-Mientras no exista el correo del dominio, la web usa **moderatostudio.es@gmail.com**. Cuando funcione **hola@moderatostudio.com** (reenvío de Namecheap o Cloudflare Email Routing), sustituirlo en `index.html`, `obras/*.html`, `entregas/plantilla/index.html` y `entregas/entrega.js`.
+El correo de contacto es **contacto@moderatostudio.com**: reenvío de Namecheap (Redirect Email) hacia moderatostudio.es@gmail.com, con MX y SPF de Namecheap ya activos. Aparece en `index.html`, `obras/*.html`, `entregas/plantilla/index.html` y `entregas/entrega.js`.
 
 ## Pendiente
-- Correo del dominio y registro SPF (ver documento *Entregas a clientes desde moderatostudio.com*, sección VI).
+- Enviar desde contacto@moderatostudio.com en Gmail («Enviar como»), si se quiere responder con esa dirección.
 - Aviso legal y política de privacidad: requieren los datos del titular (nombre o razón social, NIF, domicilio). Añadir la página y su enlace en el pie.
 - Fotogramas en mayor resolución (los actuales son de 800 px de ancho).
 - Vídeo de *Hortus conclusus* cuando se estrene; sección «Última obra» en la portada a partir de entonces.

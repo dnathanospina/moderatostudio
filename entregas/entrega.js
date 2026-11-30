@@ -101,7 +101,7 @@
     main.append(el('section', { class: 'entrega-nota contenedor' },
       el('p', {}, datos.disponibleHasta ? t.nota(datos.disponibleHasta) : t.notaSin),
       el('p', { class: 'etiqueta' }, t.notaDrive),
-      el('p', { class: 'etiqueta' }, `${t.ayuda} `, el('a', { class: 'subrayado-fino', href: 'mailto:moderatostudio.es@gmail.com' }, 'moderatostudio.es@gmail.com'))));
+      el('p', { class: 'etiqueta' }, `${t.ayuda} `, el('a', { class: 'subrayado-fino', href: 'mailto:contacto@moderatostudio.com' }, 'contacto@moderatostudio.com'))));
 
     if (datos.videos && datos.videos.length) {
       const sec = el('section', { class: 'entrega-seccion contenedor' }, cabeceraSeccion(n++, t.video));
