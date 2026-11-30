@@ -335,10 +335,15 @@
       clearTimeout(espera);
       espera = setTimeout(() => {
         if (respaldo || v.classList.contains('en-marcha') || !visible) return;
+        if (!v.paused && v.currentTime > 0) { enMarcha(); return; }
         if (v.readyState >= 3) ponerRespaldo(); else vigilar();   // cargado pero quieto: bloqueado
       }, 1500);
     };
-    v.addEventListener('playing', () => { if (respaldo) return; clearTimeout(espera); v.classList.add('en-marcha'); });
+    /* El vídeo puede haber arrancado antes de que cargue este script: se comprueba también su estado, no solo el evento */
+    const enMarcha = () => { if (respaldo) return; clearTimeout(espera); v.classList.add('en-marcha'); };
+    v.addEventListener('playing', enMarcha);
+    v.addEventListener('timeupdate', () => { if (v.currentTime > 0) enMarcha(); });
+    if (!v.paused && v.currentTime > 0) enMarcha();
     let visible = true;
     const reproducir = () => {
       vigilar();

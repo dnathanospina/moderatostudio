@@ -14,5 +14,9 @@ for s in $SEGS; do IFS=: read f st d <<< "$s"; durs+=($d)
 prev="s0"; acc=${durs[0]}
 for j in $(seq 1 $((i-1))); do off=$(python3 -c "print($acc-$F)"); fc="$fc[$prev][s$j]xfade=transition=fade:duration=$F:offset=$off[x$j];"; prev="x$j"; acc=$(python3 -c "print($acc-$F+${durs[$j]})"); done
 ffmpeg -v error -y $in -filter_complex "${fc%;}" -map "[$prev]" -an -c:v libx264 -preset veryfast -crf 28 -profile:v high -pix_fmt yuv420p -movflags +faststart assets/video/portada-fondo.mp4
-# Respaldo animado (cuando el navegador no deja arrancar el vídeo)
-ffmpeg -v error -y -i assets/video/portada-fondo.mp4 -vf "fps=15,scale=1280:720" -c:v libwebp_anim -quality 55 -compression_level 4 -loop 0 -an assets/video/portada-fondo.webp
+# Respaldo animado (cuando el navegador no deja arrancar el vídeo). Todos los fotogramas completos (kmax=1): con fotogramas parciales Safari lo mostraba pixelado.
+rm -rf /tmp/pf-webp && mkdir -p /tmp/pf-webp && ffmpeg -v error -i assets/video/portada-fondo.mp4 -vf "fps=12,scale=960:540" /tmp/pf-webp/%04d.png
+python3 -c "
+import glob; from PIL import Image
+f=sorted(glob.glob('/tmp/pf-webp/*.png')); i=[Image.open(x).convert('RGB') for x in f]
+i[0].save('assets/video/portada-fondo.webp',save_all=True,append_images=i[1:],duration=83,loop=0,quality=50,method=4,kmin=0,kmax=1,minimize_size=False,allow_mixed=False)"
