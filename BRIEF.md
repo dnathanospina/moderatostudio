@@ -7,7 +7,7 @@ Diseño de referencia: lienzo *Moderato Studio — paquete completo para revisi�
 Un sello de **ensayos audiovisuales**: piezas sobre lo que ocurre alrededor de una obra musical (el estudio, los lugares, los libros), escritas antes de rodar y filmadas con calidad de cine. No es una agencia: la web es un catálogo de obras. **Sin servicios ni precios.** La marca no se liga a una persona.
 
 ## Estructura
-- `index.html` — Portada a pantalla completa (vídeo de fondo + logotipo) · Conoce Moderato · carrusel grande de fotogramas de *Mientras nadie aplaude* (Ep. III, I y II) · Obras (lista con números romanos) · Fotogramas (galería: la intro de *Mientras nadie aplaude* y dos de rodaje) · pie crema con contacto.
+- `index.html` — Portada a pantalla completa (vídeo de fondo + logotipo) · Conoce Moderato · carrusel grande de fotogramas de *Mientras nadie aplaude* (Ep. III, I y II) · Obras (lista con números romanos) · Fotogramas (galería sencilla: dos fotogramas de rodaje, centrados y sin flechas) · pie crema con contacto.
 - `obras/hortus-conclusus.html` — Página de obra: portada con vídeo de fondo y, debajo, la ficha (Mod. I, título provisional, en investigación). Cuando haya vídeo, sustituir el bloque `.obra-video__cine` por el reproductor de YouTube (barras 2,39:1).
 - `entregas/` — Entregas privadas a clientes (opción A, Google Drive). Ver `entregas/README.md`. No se indexan (`noindex` + `robots.txt`) ni aparecen en el menú.
 - `portafolio/` — Portafolio privado «Escucha · Moderato» (solo por enlace, `noindex`, fuera del menú y excluido en `robots.txt`): muestras de *Audio y vídeo* y de *Audio*, con la estética de la portada. Sin nombres, repertorio ni precios. Ver `portafolio/README.md`. Estilos en `css/portafolio.css`; inglés en `js/main.js` (claves `porta.*`).
@@ -16,7 +16,7 @@ Un sello de **ensayos audiovisuales**: piezas sobre lo que ocurre alrededor de u
 - `css/style.css` — Estilos de la web. `css/entregas.css` — estilos de las entregas. `css/portafolio.css` — estilos del portafolio.
 - `js/main.js` — Idioma ES/EN, carruseles, aparición al desplazarse, paralaje, vídeo de fondo y año. `entregas/entrega.js` — genera cada página de entrega.
 - `assets/marca/` — La M en vector (`m.svg` usa `currentColor`; `m-crema`, `m-sombra`, `m-laton`) e iconos de app.
-- `assets/img/` — Portada, fotogramas e imagen para compartir (`og-image.jpg`, 1200 × 630). Los `intro-*.jpg` (sección Fotogramas) y los `ep3-*.jpg` (carrusel grande, Ep. III: un fotograma por plano, el abierto y un retrato de cada uno) son de 1920 × 1080 y se sacaron de los másteres originales de *Mientras nadie aplaude* (la intro y el episodio III en 4K), no de capturas; los `rodaje-*.jpg` y `atocha.jpg` son capturas de 800 px.
+- `assets/img/` — Portada, fotogramas e imagen para compartir (`og-image.jpg`, 1200 × 630). Los `intro-*.jpg` (ya no se usan; se conservan como archivo) y los `ep3-*.jpg` (carrusel grande, Ep. III: un fotograma por plano, el abierto y un retrato de cada uno) son de 1920 × 1080 y se sacaron de los másteres originales de *Mientras nadie aplaude* (la intro y el episodio III en 4K), no de capturas; los `rodaje-*.jpg` y `atocha.jpg` son capturas de 800 px.
 - `assets/video/` — Vídeo de fondo de la portada (`portada-fondo.mp4`) y su respaldo animado (`portada-fondo.webp`).
 - `herramientas/portada-fondo.sh` — Genera el vídeo de fondo y su respaldo a partir de las muestras del portafolio.
 - `assets/logos/` — Logos de la etapa anterior (verde). Ya no se usan; se conservan como archivo.
@@ -34,7 +34,7 @@ Un sello de **ensayos audiovisuales**: piezas sobre lo que ocurre alrededor de u
 ## Fotogramas (norma)
 - Los fotogramas de la web se sacan **siempre del máster original** (el archivo de exportación a máxima calidad), nunca de capturas de pantalla ni de vídeos comprimidos. Se guardan a 1920 × 1080, JPEG calidad ~82, progresivo.
 - Se elige **un fotograma por plano** (no varios del mismo plano) y momentos serenos: sin gestos a mitad de frase, boca cerrada o en calma, ojos abiertos, nítido (se prueban varios fotogramas seguidos y se queda el más definido).
-- Carrusel grande: pie «*Mientras nadie aplaude* · Ep. N». Galería «Fotogramas»: pie temático breve («La llegada», «El vestíbulo»).
+- Carrusel grande: pie «*Mientras nadie aplaude* · Ep. N». Galería «Fotogramas»: pocas imágenes (ahora dos: «El momento musical» y «El estudio, en primer término»), con pie temático breve. Se quiere sencilla: no volver a llenarla.
 - Cada imagen lleva su `alt` en español y su clave en inglés en `js/main.js` (`alt.*`, `fotogramas.*`).
 
 ## Caché
@@ -58,6 +58,6 @@ El correo de contacto es **contacto@moderatostudio.com**: reenvío de Namecheap 
 ## Pendiente
 - Enviar desde contacto@moderatostudio.com en Gmail («Enviar como»), si se quiere responder con esa dirección.
 - Aviso legal y política de privacidad: requieren los datos del titular (nombre o razón social, NIF, domicilio). Añadir la página y su enlace en el pie.
-- Fotogramas en mayor resolución para los episodios I y II del carrusel superior y los `rodaje-*.jpg` (capturas de 800 px); sacarlos de los másteres originales, como los `intro-*.jpg`.
+- Fotogramas en mayor resolución para los episodios I y II del carrusel superior y los `rodaje-*.jpg` (capturas de 800 px; los dos de la galería se ven algo blandos a ese tamaño); sacarlos de los másteres originales, como los `intro-*.jpg`.
 - Vídeo de *Hortus conclusus* cuando se estrene; sección «Última obra» en la portada a partir de entonces.
 - Opción B de entregas (Cloudflare R2 con contraseña), si se elige.
