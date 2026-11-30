@@ -1,13 +1,16 @@
 # Genera assets/video/portada-fondo.mp4 (mashup de fondo de la portada). Ejecutar desde la raíz del repositorio: bash herramientas/portada-fondo.sh
+# Tratamiento: desenfoque mínimo + opacidad baja sobre el color sombra (#1E1B18), sin sonido, en bucle.
 set -e
 M=portafolio/media
-F=1.5
-# archivo:inicio:duración:gamma (gamma >1 aclara)
-SEGS="03:11.5:4.5:1.45 01:20:6:1.0 02:40:6:1.05 04:15:6:0.8 03:49:6:1.35 02:8:6:1.0 03:10:1.5:1.45"
+F=1.5        # fundido entre fragmentos (s)
+A=0.42       # opacidad del vídeo sobre sombra
+B=2          # desenfoque (sigma)
+# archivo:inicio:duración — el primero empieza 1,5 s después del último para que el bucle no se note
+SEGS="01:21.5:4.5 02:40:6 04:15:6 02:8:6 04:33:6 02:46:6 01:20:1.5"
 in=""; fc=""; i=0; durs=()
-for s in $SEGS; do IFS=: read f st d g <<< "$s"; durs+=($d)
+for s in $SEGS; do IFS=: read f st d <<< "$s"; durs+=($d)
  in="$in -ss $st -t $d -i $M/muestra-$f.mp4"
- fc="$fc[$i:v]fps=24,scale=960:540:flags=bicubic,setsar=1,format=yuv420p,eq=gamma=$g:saturation=0.6,gblur=sigma=11:steps=3,curves=all='0/0 0.25/0.12 0.6/0.36 1/0.56',colorbalance=rm=0.04:bm=-0.05,settb=AVTB[s$i];"; i=$((i+1)); done
+ fc="$fc[$i:v]fps=24,scale=1280:720:flags=bicubic,setsar=1,eq=saturation=0.7,gblur=sigma=$B,format=rgb24,lutrgb=r='val*$A+30*(1-$A)':g='val*$A+27*(1-$A)':b='val*$A+24*(1-$A)',format=yuv420p,settb=AVTB[s$i];"; i=$((i+1)); done
 prev="s0"; acc=${durs[0]}
-for j in 1 2 3 4 5 6; do off=$(python3 -c "print($acc-$F)"); fc="$fc[$prev][s$j]xfade=transition=fade:duration=$F:offset=$off[x$j];"; prev="x$j"; acc=$(python3 -c "print($acc-$F+${durs[$j]})"); done
-ffmpeg -v error -y $in -filter_complex "${fc%;}" -map "[$prev]" -an -c:v libx264 -preset veryfast -crf 27 -profile:v high -pix_fmt yuv420p -movflags +faststart assets/video/portada-fondo.mp4
+for j in $(seq 1 $((i-1))); do off=$(python3 -c "print($acc-$F)"); fc="$fc[$prev][s$j]xfade=transition=fade:duration=$F:offset=$off[x$j];"; prev="x$j"; acc=$(python3 -c "print($acc-$F+${durs[$j]})"); done
+ffmpeg -v error -y $in -filter_complex "${fc%;}" -map "[$prev]" -an -c:v libx264 -preset veryfast -crf 28 -profile:v high -pix_fmt yuv420p -movflags +faststart assets/video/portada-fondo.mp4
