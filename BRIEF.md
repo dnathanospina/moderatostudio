@@ -10,10 +10,10 @@ Un sello de **ensayos audiovisuales**: piezas sobre lo que ocurre alrededor de u
 - `index.html` — Portada a pantalla completa (fotograma desenfocado + logotipo) · Conoce Moderato · carrusel de fotogramas · Obras (lista con números romanos) · pie crema con contacto.
 - `obras/hortus-conclusus.html` — Página de obra (Mod. I, título provisional, en investigación). Cuando haya vídeo, sustituir el bloque `.obra-video__cine` por el reproductor de YouTube (barras 2,39:1).
 - `entregas/` — Entregas privadas a clientes (opción A, Google Drive). Ver `entregas/README.md`. No se indexan (`noindex` + `robots.txt`) ni aparecen en el menú.
-- `portafolio/` — Portafolio privado (acceso solo por enlace, `noindex`, fuera del menú): muestras de audio y vídeo agrupadas en *Audio y vídeo*, *Vídeo* y *Audio*, más contacto. Sin nombres, repertorio ni precios. Los datos van en el bloque JSON de `portafolio/index.html`; los fragmentos, ya recortados y sin metadatos, en `portafolio/media/`.
+- `portafolio/` — Portafolio privado «Escucha · Moderato» (solo por enlace, `noindex`, fuera del menú y excluido en `robots.txt`): muestras de *Audio y vídeo* y de *Audio*, con la estética de la portada. Sin nombres, repertorio ni precios. Ver `portafolio/README.md`. Estilos en `css/portafolio.css`; inglés en `js/main.js` (claves `porta.*`).
 - `servicios.html`, `portfolio.html`, `contacto.html` — Solo redirigen a la portada, para no romper enlaces antiguos.
 - `css/tokens.css` — Colores, fuentes y medidas. **Nunca escribir un color fuera de aquí.**
-- `css/style.css` — Estilos de la web. `css/entregas.css` — estilos de las entregas.
+- `css/style.css` — Estilos de la web. `css/entregas.css` — estilos de las entregas. `css/portafolio.css` — estilos del portafolio.
 - `js/main.js` — Idioma ES/EN, carrusel y año. `entregas/entrega.js` — genera cada página de entrega.
 - `assets/marca/` — La M en vector (`m.svg` usa `currentColor`; `m-crema`, `m-sombra`, `m-laton`) e iconos de app.
 - `assets/img/` — Portada, fotogramas e imagen para compartir (`og-image.jpg`, 1200 × 630).
