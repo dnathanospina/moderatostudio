@@ -24,7 +24,7 @@ La portada de cualquier página nueva empieza con el **vídeo de fondo** y la M 
 - Archivos: `assets/video/portada-fondo.mp4` (960 × 540, H.264, ~27 s, ~360 KB) y su póster `assets/img/portada-fondo.jpg` (primer fotograma).
 - El desenfoque y el oscurecido van **dentro del vídeo** (no con `filter` de CSS), para que no pese en móviles.
 - Marcado: `<video class="portada__imagen portada__video" data-paralaje data-fondo-video autoplay muted loop playsinline preload="auto" poster="…/portada-fondo.jpg" aria-hidden="true">`. `js/main.js` lo pausa fuera de pantalla y lo deja quieto (póster) con «reducir movimiento».
-- Para regenerarlo con más muestras: cortar 4–6 s de cada una, `scale=960:540`, `gblur=sigma=26`, `eq=saturation=0.6`, curvas que bajen las luces (blanco ≈ 0,56) y unir con `xfade=fade` de 1,5 s; el último fragmento debe fundir con el inicio del primero para que el bucle no se note.
+- Para regenerarlo con más muestras: cortar 4–6 s de cada una, `scale=960:540`, `gblur=sigma=11`, `eq=saturation=0.6`, curvas que bajen las luces (blanco ≈ 0,56) y unir con `xfade=fade` de 1,5 s; el último fragmento debe fundir con el inicio del primero para que el bucle no se note.
 - Usado en `index.html` y `portafolio/index.html`. `assets/img/portada.jpg` queda como archivo.
 
 ## Caché
