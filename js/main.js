@@ -59,6 +59,7 @@ const EN = {
   'hortus.cap3': 'Night · the enclosed garden',
   'porta.nav.av': 'Audio and video',
   'porta.nav.audio': 'Audio',
+  'porta.nav.video': 'Video',
   'porta.escucha': 'Listen to',
   'porta.p1': 'A selection of recordings made for musicians, conservatories and festivals: recitals, concerts with orchestra and chamber music.',
   'porta.p2': 'In some we take care of <strong>the sound</strong>; in others, of <strong>sound and image</strong>. Short excerpts are shown.',

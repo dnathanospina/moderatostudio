@@ -13,11 +13,11 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Hanken+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../css/tokens.css?v=202611301410">
-  <link rel="stylesheet" href="../css/style.css?v=202611301410">
-  <link rel="stylesheet" href="../css/portafolio.css?v=202611301410">
-  <script src="../js/main.js?v=202611301410" defer></script>
-  <script src="portafolio.js?v=202611301410" defer></script>
+  <link rel="stylesheet" href="../css/tokens.css?v=202611301500">
+  <link rel="stylesheet" href="../css/style.css?v=202611301500">
+  <link rel="stylesheet" href="../css/portafolio.css?v=202611301500">
+  <script src="../js/main.js?v=202611301500" defer></script>
+  <script src="portafolio.js?v=202611301500" defer></script>
   <script>document.documentElement.classList.add('js')</script>
   <!--
     Portafolio privado: solo se llega por enlace (noindex y fuera del menú de la web).
@@ -29,9 +29,11 @@
 
   <header class="cabecera">
     <div class="contenedor">
-      <a href="https://moderatostudio.com" data-i18n="nav.inicio">Inicio</a>
-      <nav class="nav" aria-label="Principal" data-i18n-attr="aria-label:nav.principal">
-        <a href="#audiovideo" data-i18n="porta.nav.av">Audio y vídeo</a>
+      <a class="porta-inicio" href="https://moderatostudio.com" aria-label="Moderato Studio, inicio" data-i18n-attr="aria-label:nav.inicioMarca">
+        <img class="m" src="../assets/marca/m-crema.svg" alt="" width="1223" height="466">
+      </a>
+      <nav class="nav porta-nav" aria-label="Principal" data-i18n-attr="aria-label:nav.principal">
+        <a href="#audiovideo"><span class="porta-largo" data-i18n="porta.nav.av">Audio y vídeo</span><span class="porta-corto" data-i18n="porta.nav.video">Vídeo</span></a>
         <span class="nav__sep" aria-hidden="true"></span>
         <a href="#audio" data-i18n="porta.nav.audio">Audio</a>
         <span class="nav__sep" aria-hidden="true"></span>
@@ -116,7 +118,7 @@
     </section>
 
     <section class="siguiente">
-      <a class="contenedor" href="mailto:contacto@moderatostudio.com">
+      <a class="contenedor porta-escribe" href="mailto:contacto@moderatostudio.com">
         <span class="etiqueta" data-i18n="porta.grabar">Para una grabación</span>
         <span class="siguiente__titulo" data-i18n="porta.escribenos">Escríbenos</span>
         <span class="etiqueta">contacto@moderatostudio.com</span>
