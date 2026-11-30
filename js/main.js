@@ -218,15 +218,27 @@ const META_EN = {
     pintar();
   }
 
-  /* Portada: el vídeo de fondo (mashup en bucle). Quieto si se pide menos movimiento; en pausa fuera de pantalla */
+  /* Portada: el vídeo de fondo (mashup en bucle), sin ningún control.
+     Debajo queda su fotograma fijo como fondo; el vídeo solo aparece cuando ya está en marcha.
+     Se reproduce siempre, también con «reducir movimiento». Si el navegador no lo deja arrancar (modo de ahorro de batería), arranca con el primer toque o clic. */
   document.querySelectorAll('[data-fondo-video]').forEach(v => {
-    v.muted = true;
-    if (quieto) { v.removeAttribute('autoplay'); v.pause(); return; }
-    const reproducir = () => { const p = v.play(); if (p && p.catch) p.catch(() => {}); };
+    const caja = v.parentElement;
+    if (v.poster) caja.style.backgroundImage = `url("${v.poster}")`;
+    v.muted = true; v.defaultMuted = true; v.controls = false;
+    v.setAttribute('muted', ''); v.setAttribute('playsinline', ''); v.setAttribute('webkit-playsinline', '');
+    v.addEventListener('playing', () => v.classList.add('en-marcha'));
+    let visible = true;
+    const gestos = ['touchend', 'click', 'pointerup', 'keydown'];
+    const alGesto = () => { if (visible) reproducir(); };
+    const reproducir = () => {
+      const p = v.play();
+      if (p && p.then) p.then(() => gestos.forEach(g => document.removeEventListener(g, alGesto)))
+        .catch(() => gestos.forEach(g => document.addEventListener(g, alGesto, { passive: true })));
+    };
     if ('IntersectionObserver' in window) {
-      new IntersectionObserver(([en]) => { en.isIntersecting ? reproducir() : v.pause(); }).observe(v);
+      new IntersectionObserver(([en]) => { visible = en.isIntersecting; visible ? reproducir() : v.pause(); }).observe(v);
     } else { reproducir(); }
-    document.addEventListener('visibilitychange', () => { if (!document.hidden) reproducir(); });
+    document.addEventListener('visibilitychange', () => { if (!document.hidden && visible) reproducir(); });
   });
 
   document.querySelectorAll('[data-anio]').forEach(el => { el.textContent = new Date().getFullYear(); });

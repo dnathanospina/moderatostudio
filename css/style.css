@@ -46,6 +46,17 @@ h1, h2, h3 { margin: 0; font-weight: 300; line-height: 1; }
 .portada { position: relative; height: 100vh; min-height: 560px; max-height: 1000px; overflow: hidden; background: var(--panel); }
 .portada__imagen { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .portada__video { pointer-events: none; }
+/* El vídeo solo se ve cuando ya está en marcha: si el navegador no lo deja arrancar, queda el fotograma fijo (fondo de .portada) y nunca un botón de play */
+.js .portada__video { opacity: 0; transition: opacity 1.2s ease; }
+.js .portada__video.en-marcha { opacity: 1; }
+.portada__video::-webkit-media-controls,
+.portada__video::-webkit-media-controls-enclosure,
+.portada__video::-webkit-media-controls-panel,
+.portada__video::-webkit-media-controls-overlay-play-button,
+.portada__video::-webkit-media-controls-start-playback-button,
+.portada__video::-webkit-media-controls-play-button,
+.portada__video::-webkit-media-controls-fullscreen-button { display: none !important; -webkit-appearance: none; opacity: 0 !important; }
+.portada { background-size: cover; background-position: center; }
 .portada__marca { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; }
 .portada__marca .m { height: clamp(44px, 6vw, 64px); }
 .portada__marca .logotipo__texto { font-size: 15px; }
