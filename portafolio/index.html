@@ -4,8 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex, nofollow">
-  <title>Portafolio · Moderato Studio</title>
-  <meta name="description" content="Muestras de grabación de audio y vídeo de Moderato Studio.">
+  <title>Escucha · Moderato Studio</title>
+  <meta name="description" content="Muestras de grabación de Moderato Studio: sonido e imagen de conciertos y recitales.">
   <meta name="theme-color" content="#1E1B18">
   <link rel="icon" href="../favicon.ico" sizes="any">
   <link rel="icon" href="../favicon.svg" type="image/svg+xml">
@@ -13,76 +13,128 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Hanken+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../css/tokens.css?v=202611301340">
-  <link rel="stylesheet" href="../css/style.css?v=202611301340">
-  <link rel="stylesheet" href="../css/entregas.css?v=202611301340">
-  <link rel="stylesheet" href="../css/portafolio.css?v=202611301340">
-  <script src="portafolio.js?v=202611301340" defer></script>
-
+  <link rel="stylesheet" href="../css/tokens.css?v=202611301410">
+  <link rel="stylesheet" href="../css/style.css?v=202611301410">
+  <link rel="stylesheet" href="../css/portafolio.css?v=202611301410">
+  <script src="../js/main.js?v=202611301410" defer></script>
+  <script src="portafolio.js?v=202611301410" defer></script>
+  <script>document.documentElement.classList.add('js')</script>
   <!--
-    DATOS DEL PORTAFOLIO: lo único que se cambia.
-    Cada pieza:
-    - tipo: "audiovideo" (sonido e imagen), "video" (solo imagen) o "audio" (solo sonido).
-      Las piezas se agrupan por tipo en ese orden; un tipo sin piezas no se muestra.
-    - titulo / detalle: texto genérico, SIN nombres de personas ni repertorio. Puede ser
-      un texto o { "es": "…", "en": "…" }.
-    - src: archivo en portafolio/media/ (fragmento ya recortado, sin metadatos). Es la opción recomendada.
-    - poster: imagen fija del vídeo (opcional).
-    - inicio / fin: segundos. Si se indican, solo se reproduce ese tramo del archivo.
-    - drive: ID de Google Drive, solo si no hay "src". Ojo: el reproductor de Drive muestra
-      el nombre del archivo y deja ver el vídeo entero.
-    - Sin "src" ni "drive", la pieza aparece como «Muestra en preparación».
+    Portafolio privado: solo se llega por enlace (noindex y fuera del menú de la web).
+    Las muestras están en portafolio/media/: fragmentos ya recortados y sin metadatos.
+    Sin nombres de intérpretes ni repertorio. El inglés de cada texto está en js/main.js (claves porta.*).
   -->
-  <script type="application/json" id="portafolio">
-  {
-    "piezas": [
-      { "tipo": "audiovideo", "src": "media/muestra-03.mp4", "poster": "media/muestra-03.jpg",
-        "titulo": { "es": "Solista y orquesta", "en": "Soloist and orchestra" },
-        "detalle": { "es": "Fragmento", "en": "Excerpt" } },
-      { "tipo": "audiovideo", "src": "media/muestra-02.mp4", "poster": "media/muestra-02.jpg",
-        "titulo": { "es": "Recital de piano", "en": "Piano recital" },
-        "detalle": { "es": "Fragmento", "en": "Excerpt" } },
-      { "tipo": "audiovideo", "src": "media/muestra-01.mp4", "poster": "media/muestra-01.jpg",
-        "titulo": { "es": "Recital de piano", "en": "Piano recital" },
-        "detalle": { "es": "Fragmento", "en": "Excerpt" } },
-      { "tipo": "audiovideo", "src": "media/muestra-04.mp4", "poster": "media/muestra-04.jpg",
-        "titulo": { "es": "Ensemble de violonchelos", "en": "Cello ensemble" },
-        "detalle": { "es": "Fragmento", "en": "Excerpt" } },
-      { "tipo": "audio", "src": "media/muestra-05.m4a",
-        "titulo": { "es": "Violín", "en": "Violin" },
-        "detalle": { "es": "Fragmento", "en": "Excerpt" } },
-      { "tipo": "audio", "src": "media/muestra-06.m4a",
-        "titulo": { "es": "Piano", "en": "Piano" },
-        "detalle": { "es": "Fragmento", "en": "Excerpt" } }
-    ]
-  }
-  </script>
 </head>
 <body data-page="portafolio">
 
-  <header class="cabecera cabecera--fija">
+  <header class="cabecera">
     <div class="contenedor">
-      <a class="logotipo" href="https://moderatostudio.com" aria-label="Moderato Studio">
-        <img class="m" src="../assets/marca/m-crema.svg" alt="" width="1223" height="466">
-        <span class="logotipo__texto">MODERATO<br>STUDIO</span>
-      </a>
-      <div class="nav etiqueta">
-        <span data-t="privada">Portafolio · acceso por enlace</span>
+      <a href="https://moderatostudio.com" data-i18n="nav.inicio">Inicio</a>
+      <nav class="nav" aria-label="Principal" data-i18n-attr="aria-label:nav.principal">
+        <a href="#audiovideo" data-i18n="porta.nav.av">Audio y vídeo</a>
         <span class="nav__sep" aria-hidden="true"></span>
-        <button type="button" class="idioma" data-idioma-porta>EN</button>
-      </div>
+        <a href="#audio" data-i18n="porta.nav.audio">Audio</a>
+        <span class="nav__sep" aria-hidden="true"></span>
+        <a href="#contacto" data-i18n="nav.contacto">Contacto</a>
+        <span class="nav__sep" aria-hidden="true"></span>
+        <button type="button" class="idioma" data-cambiar-idioma>EN</button>
+      </nav>
     </div>
   </header>
 
-  <main id="contenido-portafolio">
-    <noscript><p class="contenedor">Activa JavaScript para ver el portafolio, o escríbenos a contacto@moderatostudio.com.</p></noscript>
+  <main>
+    <section class="portada" aria-label="Portada" data-i18n-attr="aria-label:portada.aria">
+      <img class="portada__imagen" data-paralaje src="media/portada.jpg" alt="" width="1600" height="900">
+      <div class="portada__marca" data-desvanecer>
+        <h1 class="logotipo">
+          <img class="m" src="../assets/marca/m-crema.svg" alt="" width="1223" height="466">
+          <span class="logotipo__texto">MODERATO<br>STUDIO</span>
+          <span class="sr-only">Moderato Studio</span>
+        </h1>
+      </div>
+    </section>
+
+    <section class="conoce contenedor" aria-labelledby="escucha-titulo">
+      <div class="conoce__titulo revelar" id="escucha-titulo">
+        <h2 class="titulo-seccion" data-i18n="porta.escucha">Escucha</h2>
+        <img class="m" src="../assets/marca/m-crema.svg" alt="" aria-hidden="true" width="1223" height="466">
+        <h2 class="titulo-seccion">Moderato</h2>
+      </div>
+      <div class="conoce__texto revelar">
+        <p data-i18n="porta.p1">Una selección de grabaciones hechas para músicos, conservatorios y festivales: recitales, conciertos con orquesta y música de cámara.</p>
+        <p data-i18n="porta.p2">En unas nos ocupamos <strong>del sonido</strong>; en otras, <strong>del sonido y de la imagen</strong>. Se muestran fragmentos breves.</p>
+        <p class="porta-nota" data-i18n="porta.nota">Por respeto a quienes aparecen en ellas, las muestras se presentan sin nombres ni repertorio.</p>
+      </div>
+    </section>
+
+    <section id="audiovideo" class="porta-av contenedor" aria-labelledby="av-titulo">
+      <h2 class="titulo-seccion revelar" id="av-titulo" data-i18n="porta.av">Audio y vídeo</h2>
+      <figure class="porta-video porta-video--grande revelar">
+        <video src="media/muestra-03.mp4" poster="media/muestra-03.jpg" controls playsinline preload="metadata" controlslist="nodownload noplaybackrate" disablepictureinpicture></video>
+        <figcaption class="etiqueta" data-i18n="porta.v1">Solista y orquesta</figcaption>
+      </figure>
+      <div class="porta-rejilla revelar">
+        <figure class="porta-video">
+          <video src="media/muestra-02.mp4" poster="media/muestra-02.jpg" controls playsinline preload="none" controlslist="nodownload noplaybackrate" disablepictureinpicture></video>
+          <figcaption class="etiqueta" data-i18n="porta.v2">Recital de piano</figcaption>
+        </figure>
+        <figure class="porta-video">
+          <video src="media/muestra-01.mp4" poster="media/muestra-01.jpg" controls playsinline preload="none" controlslist="nodownload noplaybackrate" disablepictureinpicture></video>
+          <figcaption class="etiqueta" data-i18n="porta.v2">Recital de piano</figcaption>
+        </figure>
+        <figure class="porta-video">
+          <video src="media/muestra-04.mp4" poster="media/muestra-04.jpg" controls playsinline preload="none" controlslist="nodownload noplaybackrate" disablepictureinpicture></video>
+          <figcaption class="etiqueta" data-i18n="porta.v3">Ensemble de violonchelos</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section id="audio" class="obras contenedor" aria-labelledby="audio-titulo">
+      <h2 class="titulo-seccion porta-derecha revelar" id="audio-titulo" data-i18n="porta.audio">Audio</h2>
+      <ol class="obras__lista revelar">
+        <li class="obra-fila porta-pista" data-pista>
+          <span class="obra-fila__num"><span>I</span></span>
+          <span class="obra-fila__titulo">
+            <em data-i18n="porta.a1">Violín</em>
+            <span class="etiqueta"><span data-i18n="porta.fragmento">Fragmento</span> · <span data-tiempo>1:07</span></span>
+          </span>
+          <span class="porta-pista__linea" data-barra role="slider" tabindex="0" aria-label="Posición" data-i18n-attr="aria-label:porta.posicion" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span></span></span>
+          <button type="button" class="aro porta-pista__boton" data-boton aria-label="Reproducir" data-i18n-attr="aria-label:porta.reproducir"></button>
+          <audio src="media/muestra-05.m4a" preload="metadata"></audio>
+        </li>
+        <li class="obra-fila porta-pista" data-pista>
+          <span class="obra-fila__num"><span>II</span></span>
+          <span class="obra-fila__titulo">
+            <em data-i18n="porta.a2">Piano</em>
+            <span class="etiqueta"><span data-i18n="porta.fragmento">Fragmento</span> · <span data-tiempo>1:02</span></span>
+          </span>
+          <span class="porta-pista__linea" data-barra role="slider" tabindex="0" aria-label="Posición" data-i18n-attr="aria-label:porta.posicion" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span></span></span>
+          <button type="button" class="aro porta-pista__boton" data-boton aria-label="Reproducir" data-i18n-attr="aria-label:porta.reproducir"></button>
+          <audio src="media/muestra-06.m4a" preload="metadata"></audio>
+        </li>
+      </ol>
+    </section>
+
+    <section class="siguiente">
+      <a class="contenedor" href="mailto:contacto@moderatostudio.com">
+        <span class="etiqueta" data-i18n="porta.grabar">Para una grabación</span>
+        <span class="siguiente__titulo" data-i18n="porta.escribenos">Escríbenos</span>
+        <span class="etiqueta">contacto@moderatostudio.com</span>
+      </a>
+    </section>
   </main>
 
-  <footer class="pie">
+  <footer id="contacto" class="pie">
     <img class="pie__marca-agua" src="../assets/marca/m-sombra.svg" alt="" aria-hidden="true" width="1223" height="466">
     <div class="contenedor">
       <div class="pie__fila">
         <div class="pie__enlaces">
+          <nav aria-label="Pie" data-i18n-attr="aria-label:nav.pie">
+            <a href="https://moderatostudio.com" data-i18n="nav.inicio">Inicio</a>
+            <a href="#audiovideo" data-i18n="porta.nav.av">Audio y vídeo</a>
+            <a href="#audio" data-i18n="porta.nav.audio">Audio</a>
+          </nav>
+          <span class="pie__sep" aria-hidden="true"></span>
           <div class="pie__redes">
             <a href="https://www.instagram.com/moderato.studio/">Instagram</a>
             <a href="https://www.youtube.com/@es.moderatostudio">YouTube</a>
@@ -93,9 +145,9 @@
           <img class="m" src="../assets/marca/m-sombra.svg" alt="" width="1223" height="466">
           <span class="logotipo__texto">MODERATO<br>STUDIO</span>
         </a>
-        <span class="pie__lema" data-t="lema">Compuesto en tempo moderato</span>
+        <span class="pie__lema" data-i18n="pie.lema">Compuesto en tempo moderato</span>
       </div>
-      <div class="pie__legal"><span>© 2026 Moderato Studio · Madrid</span></div>
+      <div class="pie__legal"><span>© <span data-anio>2026</span> Moderato Studio · Madrid</span></div>
     </div>
   </footer>
 

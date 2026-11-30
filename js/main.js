@@ -56,10 +56,29 @@ const EN = {
   'hortus.citaFuente': '“A garden enclosed is my sister, my spouse.” Song of Songs 4:12',
   'hortus.cap1': 'Morning · to execute',
   'hortus.cap2': 'Afternoon · to interpret',
-  'hortus.cap3': 'Night · the enclosed garden'
+  'hortus.cap3': 'Night · the enclosed garden',
+  'porta.nav.av': 'Audio and video',
+  'porta.nav.audio': 'Audio',
+  'porta.escucha': 'Listen to',
+  'porta.p1': 'A selection of recordings made for musicians, conservatories and festivals: recitals, concerts with orchestra and chamber music.',
+  'porta.p2': 'In some we take care of <strong>the sound</strong>; in others, of <strong>sound and image</strong>. Short excerpts are shown.',
+  'porta.nota': 'Out of respect for those who appear in them, the samples are shown without names or repertoire.',
+  'porta.av': 'Audio and video',
+  'porta.audio': 'Audio',
+  'porta.v1': 'Soloist and orchestra',
+  'porta.v2': 'Piano recital',
+  'porta.v3': 'Cello ensemble',
+  'porta.a1': 'Violin',
+  'porta.a2': 'Piano',
+  'porta.fragmento': 'Excerpt',
+  'porta.posicion': 'Position',
+  'porta.reproducir': 'Play',
+  'porta.grabar': 'For a recording',
+  'porta.escribenos': 'Write to us',
 };
 
 const META_EN = {
+  portafolio: ['Listen · Moderato Studio', 'Recording samples by Moderato Studio: sound and image from concerts and recitals.'],
   inicio: ['Moderato Studio — Audiovisual essays', 'Moderato Studio makes audiovisual essays about what surrounds a piece of music: the practice room, the places and the books. Madrid.'],
   hortus: ['Hortus conclusus — Mod. I · Moderato Studio', 'Mod. I, Hortus conclusus: an audiovisual essay on Isaac Albéniz’s Granada, studied in Madrid. In research.']
 };

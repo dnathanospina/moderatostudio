@@ -1,41 +1,30 @@
-/* Moderato Studio — portafolio privado. Se apoya en entregas.css */
+/* Moderato Studio — portafolio privado. Usa las piezas de la portada (style.css) */
 
-.porta-intro { max-width: 70ch; color: var(--arena); }
-.porta-seccion__texto { max-width: 62ch; color: var(--arena); margin-top: -16px; }
+.porta-nota { font-size: 16px; color: var(--piedra); margin-top: 18px !important; }
 
-.porta-pieza { margin: 0; display: flex; flex-direction: column; gap: 16px; }
-.porta-pieza__pie { display: flex; flex-wrap: wrap; gap: 6px 24px; align-items: baseline; }
-.porta-pieza__pie em { font-size: var(--t-obra); line-height: 1.1; }
+/* Audio y vídeo: una pieza grande y tres debajo, con pie centrado como los fotogramas */
+.porta-av { padding-bottom: var(--entre-secciones); display: flex; flex-direction: column; gap: 64px; }
+.porta-video { margin: 0; display: flex; flex-direction: column; gap: 12px; }
+.porta-video video { width: 100%; aspect-ratio: 16 / 9; display: block; background: var(--noche); }
+.porta-video figcaption { text-align: center; }
+.porta-rejilla { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+@media (max-width: 900px) { .porta-rejilla { grid-template-columns: 1fr; gap: 40px; } }
 
-.porta-video { aspect-ratio: 16 / 9; background: var(--noche); }
-.porta-video video, .porta-video iframe { width: 100%; height: 100%; border: 0; display: block; background: var(--noche); }
-.porta-rejilla { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap: 48px 24px; }
-
-.porta-pendiente { width: 100%; height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px; background: var(--panel); }
-.porta-pendiente .m { height: 36px; opacity: .9; }
-
-/* Audio: botón con aro de latón, línea fina de progreso y tiempo */
-.porta-audios { display: flex; flex-direction: column; border-bottom: 1px solid var(--linea); }
-.porta-audios .porta-pieza { padding: 28px 8px; border-top: 1px solid var(--linea); flex-direction: column-reverse; gap: 20px; }
-.porta-audio { display: flex; align-items: center; gap: 24px; }
-.porta-audio audio { display: none; }
-.porta-audio__boton { flex: 0 0 auto; width: 56px; height: 56px; border-radius: 50%; border: 1px solid var(--laton); background: transparent; cursor: pointer; position: relative; }
-.porta-audio__boton::before { content: ''; position: absolute; left: 50%; top: 50%; transform: translate(-35%, -50%); border-style: solid; border-width: 8px 0 8px 13px; border-color: transparent transparent transparent var(--crema); }
-.porta-audio__boton.sonando::before { transform: translate(-50%, -50%); width: 12px; height: 15px; border: 0; border-left: 3px solid var(--crema); border-right: 3px solid var(--crema); box-sizing: border-box; }
-.porta-audio__barra { flex: 1 1 auto; height: 24px; display: flex; align-items: center; cursor: pointer; position: relative; }
-.porta-audio__barra::before { content: ''; position: absolute; left: 0; right: 0; top: 50%; height: 1px; background: var(--linea); }
-.porta-audio__progreso { position: relative; height: 1px; width: 0; background: var(--laton); }
-.porta-audio__barra:focus-visible { outline: 1px solid var(--laton); outline-offset: 4px; }
-.porta-audio__tiempo { flex: 0 0 auto; min-width: 84px; text-align: right; font-variant-numeric: tabular-nums; }
-.porta-audio--vacio { min-height: 56px; display: flex; align-items: center; }
-
-.porta-contacto { border-top: 1px solid var(--linea); padding-top: 96px; }
-.porta-contacto__fila { display: flex; flex-wrap: wrap; gap: 24px 48px; align-items: center; }
-.porta-contacto__datos { display: flex; flex-direction: column; gap: 4px; font-size: 19px; }
-.porta-contacto__datos a { text-decoration: underline; text-underline-offset: 4px; text-decoration-color: var(--gris-pie); }
-
-@media (max-width: 600px) {
-  .porta-audio { gap: 16px; }
-  .porta-audio__tiempo { min-width: 0; }
-  .porta-contacto { padding-top: 72px; }
+/* Audio: filas de la lista de obras, con línea de progreso y el aro como botón */
+.porta-derecha { text-align: right; }
+.porta-pista .obra-fila__titulo { flex: 0 1 260px; }
+.porta-pista__linea { flex: 1 1 200px; height: 32px; position: relative; cursor: pointer; display: flex; align-items: center; }
+.porta-pista__linea::before { content: ''; position: absolute; left: 0; right: 0; top: 50%; height: 1px; background: var(--linea); }
+.porta-pista__linea span { position: relative; height: 1px; width: 0; background: var(--laton); }
+.porta-pista__linea:focus-visible { outline: 1px solid var(--laton); outline-offset: 4px; }
+.porta-pista__boton { background: none; color: var(--crema); cursor: pointer; position: relative; flex: 0 0 auto; padding: 0; }
+.porta-pista__boton::before { content: ''; position: absolute; left: 50%; top: 50%; transform: translate(-35%, -50%); border-style: solid; border-width: 9px 0 9px 15px; border-color: transparent transparent transparent var(--crema); }
+.porta-pista__boton.sonando::before { transform: translate(-50%, -50%); width: 13px; height: 17px; border: 0; border-left: 3px solid var(--crema); border-right: 3px solid var(--crema); box-sizing: border-box; }
+.porta-pista audio { display: none; }
+@media (max-width: 640px) {
+  .porta-pista { gap: 16px 20px; }
+  .porta-pista .obra-fila__titulo { flex: 1 1 140px; }
+  .porta-pista__linea { display: none; }
 }
+
+.pie__enlaces a { white-space: nowrap; }
