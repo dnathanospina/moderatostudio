@@ -16,16 +16,16 @@ Un sello de **ensayos audiovisuales**: piezas sobre lo que ocurre alrededor de u
 - `css/style.css` — Estilos de la web. `css/entregas.css` — estilos de las entregas. `css/portafolio.css` — estilos del portafolio.
 - `js/main.js` — Idioma ES/EN, carrusel y año. `entregas/entrega.js` — genera cada página de entrega.
 - `assets/marca/` — La M en vector (`m.svg` usa `currentColor`; `m-crema`, `m-sombra`, `m-laton`) e iconos de app.
-- `assets/img/` — Portada, fotogramas e imagen para compartir (`og-image.jpg`, 1200 × 630).
+- `assets/img/` — Portada, fotogramas e imagen para compartir (`og-image.jpg`, 1200 × 630). Los `intro-*.jpg` (1920 × 1080) se sacaron del máster original de la intro de *Mientras nadie aplaude*, no de capturas; los `rodaje-*.jpg` y `atocha.jpg` son capturas de 800 px.
 - `assets/logos/` — Logos de la etapa anterior (verde). Ya no se usan; se conservan como archivo.
 
 ## Portada: vídeo de fondo (norma para todas las páginas)
 **Todas las páginas** (portada, obras, portafolio, entregas y cualquiera nueva) empiezan con el **vídeo de fondo** y la M encima: un mashup de las muestras de vídeo del portafolio (de momento, pianos y chelos; sin la orquesta), con un desenfoque mínimo y la opacidad baja sobre el color sombra, **en bucle continuo** (fundidos de 1,5 s, sin cortes bruscos), sin sonido.
 - Archivos: `assets/video/portada-fondo.mp4` (1280 × 720, H.264, ~27 s, ~630 KB) y su póster `assets/img/portada-fondo.jpg` (primer fotograma).
 - La opacidad (≈ 42 %) y el desenfoque van **dentro del vídeo** (no con `filter` de CSS), para que no pese en móviles.
-- Marcado: `<video class="portada__imagen portada__video" data-paralaje data-fondo-video autoplay muted loop playsinline preload="auto" poster="…/portada-fondo.jpg" aria-hidden="true">`. `js/main.js` (y `entregas/entrega.js`) lo reproduce siempre, también con «reducir movimiento»; lo pausa fuera de pantalla. No muestra ningún control: el vídeo está invisible hasta que se pone en marcha y debajo queda el póster como fondo. Si el navegador bloquea el arranque (ahorro de batería), arranca con el primer toque o clic.
+- Marcado: `<video class="portada__imagen portada__video" data-paralaje data-fondo-video autoplay muted loop playsinline preload="auto" poster="…/portada-fondo.jpg" aria-hidden="true">`. `js/main.js` (y `entregas/entrega.js`) lo reproduce siempre, también con «reducir movimiento»; lo pausa fuera de pantalla. No muestra ningún control: el vídeo está invisible hasta que se pone en marcha y debajo queda el póster como fondo. Si el navegador no deja arrancar el vídeo (Safari con ahorro de batería o sin reproducción automática), se sustituye por la misma pieza como imagen animada, `assets/video/portada-fondo.webp` (1280 × 720, 15 fps, ~1 MB), que nunca muestra controles. Al regenerar el vídeo, regenerar también el WebP (último paso de `herramientas/portada-fondo.sh`).
 - Para regenerarlo con más muestras: editar la lista `SEGS` (archivo:inicio:duración) de `herramientas/portada-fondo.sh` y ejecutarlo. Ajustes en el mismo script: `A` (opacidad), `B` (desenfoque), `F` (fundido). El último fragmento debe ser el inicio del primero para que el bucle no se note.
-- Cada página conserva su contenido; solo comparte esta portada. La cabecera va superpuesta (`.cabecera`, sin `--fija`): en la portada principal, «Inicio»; en el resto, la M pequeña (`.cabecera__inicio`) como enlace a inicio.
+- Cada página conserva su contenido; solo comparte esta portada. La cabecera va superpuesta (`.cabecera`, sin `--fija`): en todas las páginas, «Inicio» a la izquierda como enlace a la portada (nunca la M).
 - Usado en `index.html`, `portafolio/index.html`, `obras/hortus-conclusus.html` y las entregas (`entregas/plantilla/` y cada entrega; allí el vídeo lo arranca `entregas/entrega.js`, porque esas páginas no cargan `js/main.js`). Una página nueva copia el bloque `<section class="portada">` de cualquiera de ellas, con las rutas ajustadas.
 - `assets/img/portada.jpg` y `portafolio/media/portada.jpg` quedan como archivo.
 
@@ -50,6 +50,6 @@ El correo de contacto es **contacto@moderatostudio.com**: reenvío de Namecheap 
 ## Pendiente
 - Enviar desde contacto@moderatostudio.com en Gmail («Enviar como»), si se quiere responder con esa dirección.
 - Aviso legal y política de privacidad: requieren los datos del titular (nombre o razón social, NIF, domicilio). Añadir la página y su enlace en el pie.
-- Fotogramas en mayor resolución (los actuales son de 800 px de ancho).
+- Fotogramas en mayor resolución para el carrusel superior y los `rodaje-*.jpg` (capturas de 800 px); sacarlos de los másteres originales, como los `intro-*.jpg`.
 - Vídeo de *Hortus conclusus* cuando se estrene; sección «Última obra» en la portada a partir de entonces.
 - Opción B de entregas (Cloudflare R2 con contraseña), si se elige.

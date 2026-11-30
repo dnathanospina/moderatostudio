@@ -5,6 +5,7 @@
 (function () {
   const T = {
     es: {
+      inicio: 'Inicio',
       privada: 'Entrega privada · acceso por enlace', privadaClave: 'Entrega privada · acceso con contraseña',
       entrega: n => `Entrega n.º ${n}`,
       para: 'Para',
@@ -26,6 +27,7 @@
       claveMal: 'La contraseña no es correcta.', claveAbriendo: 'Abriendo…'
     },
     en: {
+      inicio: 'Home',
       privada: 'Private delivery · link access', privadaClave: 'Private delivery · password access',
       entrega: n => `Delivery no. ${n}`,
       para: 'For',
@@ -309,24 +311,43 @@
 
   /* Portada: el vídeo de fondo (mashup en bucle), sin ningún control.
      Debajo queda su fotograma fijo como fondo; el vídeo solo aparece cuando ya está en marcha.
-     Se reproduce siempre, también con «reducir movimiento». Si el navegador no lo deja arrancar (modo de ahorro de batería), arranca con el primer toque o clic. */
+     Se reproduce siempre, también con «reducir movimiento». Si el navegador no lo deja arrancar, se muestra la misma pieza como imagen animada (portada-fondo.webp). */
   document.querySelectorAll('[data-fondo-video]').forEach(v => {
     const caja = v.parentElement;
     if (v.poster) caja.style.backgroundImage = `url("${v.poster}")`;
     v.muted = true; v.defaultMuted = true; v.controls = false;
     v.setAttribute('muted', ''); v.setAttribute('playsinline', ''); v.setAttribute('webkit-playsinline', '');
-    v.addEventListener('playing', () => v.classList.add('en-marcha'));
+    let respaldo = null;
+    const ponerRespaldo = () => {
+      if (respaldo || v.classList.contains('en-marcha')) return;
+      const fuente = v.querySelector('source');
+      if (!fuente) return;
+      respaldo = document.createElement('img');
+      respaldo.className = 'portada__imagen portada__video en-marcha';
+      respaldo.setAttribute('data-paralaje', ''); respaldo.alt = ''; respaldo.setAttribute('aria-hidden', 'true');
+      respaldo.src = fuente.src.replace(/\.mp4(\?.*)?$/, '.webp');
+      respaldo.style.transform = v.style.transform;
+      v.after(respaldo); v.pause(); v.style.display = 'none';
+    };
+    /* Si el navegador no deja arrancar el vídeo (Safari con ahorro de batería o sin reproducción automática), se cambia por la misma pieza como imagen animada, que no tiene controles */
+    let espera = null;
+    const vigilar = () => {
+      clearTimeout(espera);
+      espera = setTimeout(() => {
+        if (respaldo || v.classList.contains('en-marcha') || !visible) return;
+        if (v.readyState >= 3) ponerRespaldo(); else vigilar();   // cargado pero quieto: bloqueado
+      }, 1500);
+    };
+    v.addEventListener('playing', () => { if (respaldo) return; clearTimeout(espera); v.classList.add('en-marcha'); });
     let visible = true;
-    const gestos = ['touchend', 'click', 'pointerup', 'keydown'];
-    const alGesto = () => { if (visible) reproducir(); };
     const reproducir = () => {
+      vigilar();
       const p = v.play();
-      if (p && p.then) p.then(() => gestos.forEach(g => document.removeEventListener(g, alGesto)))
-        .catch(() => gestos.forEach(g => document.addEventListener(g, alGesto, { passive: true })));
+      if (p && p.catch) p.catch(e => { if (e && e.name === 'NotAllowedError') ponerRespaldo(); });
     };
     if ('IntersectionObserver' in window) {
-      new IntersectionObserver(([en]) => { visible = en.isIntersecting; visible ? reproducir() : v.pause(); }).observe(v);
+      new IntersectionObserver(([en]) => { visible = en.isIntersecting; if (respaldo) return; visible ? reproducir() : v.pause(); }).observe(v);
     } else { reproducir(); }
-    document.addEventListener('visibilitychange', () => { if (!document.hidden && visible) reproducir(); });
+    document.addEventListener('visibilitychange', () => { if (!document.hidden && visible && !respaldo) reproducir(); });
   });
 })();

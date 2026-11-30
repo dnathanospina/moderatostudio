@@ -8,7 +8,7 @@ Muestra trabajos de grabación para clientes **sin nombres de intérpretes, sin 
 
 Usa las mismas piezas que la portada (`css/style.css`), más `css/portafolio.css`:
 
-1. **Cabecera** transparente: la M (enlace a la portada) a la izquierda; menú *Audio y vídeo · Audio · Contacto · EN* en una sola línea. En móvil (≤ 640 px) «Audio y vídeo» se acorta a «Vídeo».
+1. **Cabecera** transparente: «Inicio» (enlace a la portada) a la izquierda; menú *Audio y vídeo · Audio · Contacto · EN* en una sola línea. En móvil (≤ 640 px) «Audio y vídeo» se acorta a «Vídeo».
 2. **Portada** a pantalla completa: el vídeo de fondo común a toda la web (`../assets/video/portada-fondo.mp4`, ver `BRIEF.md`) con el logotipo y el mismo efecto de paralaje.
 3. **«Escucha · M · Moderato»**: texto centrado, como «Conoce · M · Moderato», con la nota de privacidad.
 4. **Audio y vídeo**: una muestra grande y tres debajo (una columna en móvil). Pies en Cormorant cursiva.
