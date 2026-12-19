@@ -108,8 +108,10 @@
     const k = await crypto.subtle.deriveKey({ name: 'PBKDF2', salt: b64(c.sal), iterations: c.iter, hash: 'SHA-256' },
       base, { name: 'AES-GCM', length: 256 }, false, ['decrypt']);
     const plano = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: b64(c.iv) }, k, b64(c.datos));
-    llave = k;
-    return JSON.parse(new TextDecoder().decode(plano));
+    const d = JSON.parse(new TextDecoder().decode(plano));
+    // El audio va cifrado con su propia clave, guardada dentro de los datos: así se puede cambiar la contraseña sin volver a cifrar el audio
+    llave = d.claveAudio ? await crypto.subtle.importKey('raw', b64(d.claveAudio), 'AES-GCM', false, ['decrypt']) : k;
+    return d;
   }
 
   /* ---------- Selección guardada ---------- */
