@@ -35,17 +35,70 @@ Borrar su carpeta de `entregas/` y, si se quiere, la carpeta de Drive. Guardar s
 
 ## Revisión de tomas (audio, con contraseña)
 
-Página para que un cliente escuche las tomas de una grabación en calidad original (FLAC, sin pérdida),
-elija una por pieza, comente y nos envíe la selección por correo. Los datos y el audio van cifrados:
-en el repositorio no queda en claro ni el sonido, ni los nombres, ni el repertorio.
+**Norma:** cada vez que un cliente tenga que escuchar los brutos de una grabación y elegir tomas, se hace aquí,
+en `entregas/`, con esta herramienta. No se crean páginas ni repositorios nuevos: se reutiliza este.
+Primera revisión hecha así: diciembre de 2026 (prueba de máster de piano).
 
-1. Preparar fuera del repositorio un `datos.json` (titulo, cliente, detalle, correo y `obras` → `piezas` → `tomas`;
-   cada toma con `toma`, `audio` = nombre del FLAC sin extensión, y opcionalmente `destacada` o `nota`)
-   y una carpeta con los FLAC.
-2. `python3 entregas/cifrar_revision.py datos.json carpeta-flac entregas/<codigo-aleatorio>/ "contraseña"`
+La página pide una contraseña, deja escuchar cada toma entera en calidad original (FLAC, sin pérdida),
+elegir una toma por pieza, comentar cada pieza y añadir un comentario general. La selección se guarda en el
+navegador del cliente y nos la envía por correo a contacto@moderatostudio.com (o copia el texto y nos lo pega).
+Los datos y el audio van cifrados: en este repositorio, que es público, no queda en claro ni el sonido,
+ni los nombres, ni el repertorio.
+
+### Antes de la página: organizar los brutos
+
+1. Copia de seguridad de los brutos en un segundo disco antes de tocar nada. La carpeta de brutos no se modifica.
+2. Junto a los brutos, una carpeta `TOMAS <MICRO>/` (por ejemplo `TOMAS RODE/`) con **copias** renombradas de las tomas,
+   una subcarpeta por obra (`01 Compositor - Obra/`) y, si hace falta, una por movimiento.
+   - Nombre: `<prioridad> - <toma> - <obra y movimiento> - <archivo original>.wav`.
+     Prioridad según el registro de la sesión: `1 MEJOR`, `2 GUSTA`, `3 CONSIDERACION`, `4 NO CONVENCE`, `5 SIN VALORAR`.
+   - Las descartadas van aparte, en `_DESCARTADAS/`, y no se le enseñan al cliente.
+3. `indice-tomas.csv` (separado por `;`): obra, compositor, movimiento, toma, valoración, archivo original de audio,
+   clip de vídeo, ruta del archivo organizado y notas.
+4. Zoom H4n en modo 4CH: cada toma son dos estéreo. `…I.wav` (INPUT 1/2) son los micros externos;
+   `…M.wav` (MIC) es el XY interno. Comprobar siempre con el sonido antes de elegir.
+5. Subir `TOMAS <MICRO>/` e `indice-tomas.csv` al Drive de Moderato (moderatostudio.es@gmail.com),
+   en `CLIENTES/<Cliente>/<AAAA-MM-DD grabación>/`. Los brutos sin renombrar no se suben.
+
+### Crear la página
+
+1. Preparar **fuera del repositorio**:
+   - `datos.json`: `titulo`, `cliente`, `detalle` (qué grabación y fecha), `correo` y `obras` → `piezas` → `tomas`.
+     Cada pieza lleva un `id` corto y único (`b1`, `c2`…). Cada toma lleva `toma` (texto visible, «Toma 8»)
+     y `audio` (nombre del FLAC sin extensión); opcionales: `destacada: true` («Destacada en la sesión»)
+     y `nota` (texto breve). Las tomas van en el orden de prioridad. Una pieza = una elección del cliente.
+   - Una carpeta con los FLAC de las tomas no descartadas:
+     `ffmpeg -i toma.wav -map_metadata -1 -c:a flac -compression_level 8 toma.flac`.
+     Si un archivo contiene dos piezas, partirlo (`-t` / `-ss`) para que se elijan por separado.
+     No normalizar ni procesar: el cliente compara las tomas tal como se grabaron.
+2. `python3 entregas/cifrar_revision.py datos.json carpeta-flac entregas/tomas-<codigo-aleatorio>/ "contraseña"`
    Crea `index.html` (datos cifrados) y `a/01.bin…` (audios cifrados, nombres neutros).
-3. Publicar y mandar el enlace y la contraseña por canales distintos.
+   Código aleatorio: `python3 -c "import secrets; print(secrets.token_hex(5))"`.
+3. Probar en local (`python3 -m http.server`) y publicar. Comprobar en la web que la contraseña abre la página y que suenan.
+4. Mandar al cliente el enlace, la contraseña y cómo elegir y enviar la selección (modelo de mensaje en el proyecto
+   *Moderato Studio* de Claude, documento `web/revision-de-tomas.md`).
 
-Archivos comunes: `entregas/revision/plantilla.html`, `entregas/revision/revision.js` (contraseña, reproductor,
-selección guardada en el navegador y envío por correo), `css/revision.css`. Cada toma pesa lo mismo que su FLAC;
-GitHub no admite archivos de más de 100 MB. Al cerrar la revisión, borrar su carpeta.
+### Cambiar la contraseña
+
+`python3 entregas/cifrar_revision.py --cambiar-clave entregas/tomas-<codigo>/index.html "actual" "nueva"`
+
+El audio lleva su propia clave dentro de los datos, así que solo cambia `index.html`: no hay que volver a subir el audio.
+
+### Cuando llega la selección
+
+Con el correo del cliente se prepara `SELECCION PARA EDICION/` junto a los brutos: solo las tomas elegidas, en WAV original,
+numeradas en el orden del programa, y una hoja para el editor de audio (pieza, toma, archivo original, dónde empieza la pieza
+dentro del archivo si comparte archivo con otra, y comentarios del cliente). Se sube al Drive del cliente, junto a `TOMAS …`.
+
+### Cerrar una revisión
+
+Borrar `entregas/tomas-<codigo>/` cuando el cliente ya haya elegido y la edición esté entregada. Los originales siguen en disco y en Drive.
+
+### Archivos y límites
+
+- Comunes: `entregas/revision/plantilla.html`, `entregas/revision/revision.js` (contraseña, reproductor, selección y envío,
+  ES/EN), `css/revision.css` (además de `entregas.css` y `portafolio.css`), `entregas/cifrar_revision.py`.
+- GitHub no admite archivos de más de 100 MB: una toma de más de ~100 MB en FLAC hay que partirla.
+- Cada revisión pesa lo mismo que sus FLAC (la primera, unos 250 MB). Borrar las revisiones cerradas para no llenar el repositorio.
+- Las tomas se descifran en el navegador al pulsar reproducir (unos segundos la primera vez). Funciona en Chrome, Safari
+  (también iPhone) y Firefox.
