@@ -32,3 +32,20 @@ Borrar su carpeta de `entregas/` y, si se quiere, la carpeta de Drive. Guardar s
 4. Publica. La página pide la contraseña y solo entonces descifra y muestra la entrega (AES-256-GCM, PBKDF2 600.000 iteraciones).
    La lista de fotos y los enlaces de Drive nunca quedan en claro en el repositorio.
 5. Manda el enlace y la contraseña al cliente por canales distintos.
+
+## Revisión de tomas (audio, con contraseña)
+
+Página para que un cliente escuche las tomas de una grabación en calidad original (FLAC, sin pérdida),
+elija una por pieza, comente y nos envíe la selección por correo. Los datos y el audio van cifrados:
+en el repositorio no queda en claro ni el sonido, ni los nombres, ni el repertorio.
+
+1. Preparar fuera del repositorio un `datos.json` (titulo, cliente, detalle, correo y `obras` → `piezas` → `tomas`;
+   cada toma con `toma`, `audio` = nombre del FLAC sin extensión, y opcionalmente `destacada` o `nota`)
+   y una carpeta con los FLAC.
+2. `python3 entregas/cifrar_revision.py datos.json carpeta-flac entregas/<codigo-aleatorio>/ "contraseña"`
+   Crea `index.html` (datos cifrados) y `a/01.bin…` (audios cifrados, nombres neutros).
+3. Publicar y mandar el enlace y la contraseña por canales distintos.
+
+Archivos comunes: `entregas/revision/plantilla.html`, `entregas/revision/revision.js` (contraseña, reproductor,
+selección guardada en el navegador y envío por correo), `css/revision.css`. Cada toma pesa lo mismo que su FLAC;
+GitHub no admite archivos de más de 100 MB. Al cerrar la revisión, borrar su carpeta.
