@@ -38,6 +38,25 @@ Borrar su carpeta de `entregas/` y, si se quiere, la carpeta de Drive. Guardar s
    La lista de fotos y los enlaces de Drive nunca quedan en claro en el repositorio.
 5. Manda el enlace y la contraseña al cliente por canales distintos.
 
+### Entrega por obras (conciertos, pruebas, recitales)
+
+En `datos.json`, en lugar de `videos`, usar `obras`: una sección por obra, con su reproductor,
+y cada vídeo con «Ver» y «Descargar». La cabecera va sin botón, líneas ni fila de datos: nombre, día y lugar, y los plazos en un párrafo.
+El `<body>` de la página lleva `class="entrega-obras"`.
+
+```json
+"obras": [
+  { "compositor": "Compositor", "titulo": { "es": "Obra", "en": "Work" }, "duracion": "14:00", "tamano": "4,7 GB", "id": "ID",
+    "movimientos": [ { "titulo": "I. Allegro", "duracion": "4:41", "tamano": "1,6 GB", "id": "ID" } ] }
+]
+```
+
+- `titulo`, `contenido` y las fechas admiten `{ "es": …, "en": … }`. `numero` y `lugar` son opcionales. `movimientos` también.
+- `linea` sustituye la línea bajo el título («Cliente · fecha · lugar»). `reenvioHasta` (con `guardarAntes`) añade el plazo en que podemos
+  volver a enviar el material por enlace cuando ya no está en la nube.
+- «Descargar» baja el archivo directamente, sin salir de la página. El fotograma y el reproductor son los de Drive, que tarda un rato
+  en procesar los vídeos recién subidos; la descarga funciona desde el principio.
+
 ## Revisión de tomas (audio, con contraseña)
 
 **Norma:** cada vez que un cliente tenga que escuchar los brutos de una grabación y elegir tomas, se hace aquí,

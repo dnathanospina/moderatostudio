@@ -14,7 +14,8 @@
       video: 'Vídeo', fotos: 'Fotografías', archivos: 'Archivos',
       verTodas: 'Ver todas en Google Drive',
       abrir: 'Abrir', archivo: 'Archivo',
-      nota: f => `Los archivos estarán disponibles hasta ${f}. Conviene descargarlos y guardar una copia antes de esa fecha.`,
+      nota: f => `Los archivos estarán disponibles hasta el ${f}. Conviene descargarlos y guardar una copia antes de esa fecha.`,
+      notaReenvio: (f, g, corta) => `Los archivos estarán disponibles para descargar hasta el ${f}. Después, y hasta el ${g}, podemos volver a enviarlos por medio de un enlace si fuera necesario. Conviene descargarlos y guardar una copia antes del ${corta}.`,
       notaDrive: 'Las descargas se abren en Google Drive. Con archivos grandes, Drive avisa de que no puede analizarlos en busca de virus: es normal y se pueden descargar igualmente.',
       ayuda: '¿Algún problema con la descarga?', lema: 'Compuesto en tempo moderato',
       foto: n => `Fotografía ${n}`, boton: 'EN', botonAria: 'View in English',
@@ -24,7 +25,12 @@
       notaSin: 'Conviene descargar los archivos y guardar una copia.',
       claveTitulo: 'Entrega privada', claveTexto: 'Escribe la contraseña que te hemos enviado para ver la entrega.',
       claveCampo: 'Contraseña', claveEntrar: 'Entrar', claveRecordar: 'Recordar en este dispositivo',
-      claveMal: 'La contraseña no es correcta.', claveAbriendo: 'Abriendo…'
+      claveMal: 'La contraseña no es correcta.', claveAbriendo: 'Abriendo…',
+      ver: 'Ver', viendo: 'Viendo', completa: 'Obra completa', bajar: 'Descargar',
+      verVideo: x => `Ver ${x}`, bajarVideo: x => `Descargar ${x}`,
+      notaVer: 'Al verlos en esta página, la imagen se adapta a la conexión y puede verse con menos detalle.',
+      notaObras: 'Cada vídeo se descarga con su botón, en 4K y calidad original. Son archivos grandes: mejor desde un ordenador y con una buena conexión.',
+      enDrive: 'También están todos juntos en', enDriveEnlace: 'la carpeta de Google Drive'
     },
     en: {
       inicio: 'Home',
@@ -37,6 +43,7 @@
       verTodas: 'See all in Google Drive',
       abrir: 'Open', archivo: 'File',
       nota: f => `Files will be available until ${f}. Please download them and keep a copy before that date.`,
+      notaReenvio: (f, g, corta) => `Files will be available to download until ${f}. After that, and until ${g}, we can send them again by link if needed. Please download them and keep a copy before ${corta}.`,
       notaDrive: 'Downloads open in Google Drive. For large files Drive warns that it cannot scan them for viruses: this is normal and they can still be downloaded.',
       ayuda: 'Any trouble downloading?', lema: 'Composed in tempo moderato',
       foto: n => `Photograph ${n}`, boton: 'ES', botonAria: 'Ver en español',
@@ -46,7 +53,12 @@
       notaSin: 'Please download the files and keep a copy.',
       claveTitulo: 'Private delivery', claveTexto: 'Enter the password we sent you to view the delivery.',
       claveCampo: 'Password', claveEntrar: 'Enter', claveRecordar: 'Remember on this device',
-      claveMal: 'That password is not correct.', claveAbriendo: 'Opening…'
+      claveMal: 'That password is not correct.', claveAbriendo: 'Opening…',
+      ver: 'Watch', viendo: 'Playing', completa: 'Complete work', bajar: 'Download',
+      verVideo: x => `Watch ${x}`, bajarVideo: x => `Download ${x}`,
+      notaVer: 'When watched on this page, the picture adapts to your connection and may show less detail.',
+      notaObras: 'Each video has its own download button, in original 4K quality. The files are large: a computer and a good connection are best.',
+      enDrive: 'They are also all together in', enDriveEnlace: 'the Google Drive folder'
     }
   };
 
@@ -57,6 +69,9 @@
   const enlace = id => `https://drive.google.com/file/d/${encodeURIComponent(id)}/view`;
   const miniatura = (id, w) => `https://drive.google.com/thumbnail?id=${encodeURIComponent(id)}&sz=w${w}`;
   const descarga = id => `https://drive.google.com/uc?export=download&id=${encodeURIComponent(id)}`;
+  /* Descarga directa: el archivo baja sin salir de la página ni pasar por el aviso de Drive para archivos grandes */
+  const descargaDirecta = id => `https://drive.usercontent.google.com/download?id=${encodeURIComponent(id)}&export=download&confirm=t`;
+  const vistaPrevia = id => `https://drive.google.com/file/d/${encodeURIComponent(id)}/preview`;
   const normalizar = lista => lista.map(x => Array.isArray(x) ? { id: x[0], nombre: x[1] } : x);
   let fotos = datos && Array.isArray(datos.fotos) ? normalizar(datos.fotos) : [];
 
@@ -68,7 +83,7 @@
     for (const h of hijos) if (h != null) e.append(h);
     return e;
   }
-  const romano = n => ['I', 'II', 'III', 'IV'][n];
+  const romano = n => ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X'][n];
 
   function cabeceraSeccion(i, titulo) {
     return el('div', { class: 'entrega-titulo' },
@@ -86,22 +101,36 @@
     b.textContent = t.boton; b.setAttribute('aria-label', t.botonAria);
     main.replaceChildren();
     let n = 0;
+    /* Un dato puede ser un texto o { es, en } */
+    const texto = x => (x && typeof x === 'object') ? (x[lang] || x.es) : x;
+
+    if (datos.obras) {
+      /* Cabecera sobria: el nombre, el día y el lugar, y los plazos en un párrafo. Sin botón, líneas ni fila de datos */
+      main.append(el('section', { class: 'obras-portada contenedor' },
+        el('h1', {}, texto(datos.titulo)),
+        el('p', { class: 'obras-portada__linea' }, texto(datos.linea)),
+        el('p', { class: 'obras-portada__texto' }, t.notaReenvio(texto(datos.disponibleHasta), texto(datos.reenvioHasta), texto(datos.guardarAntes))),
+        el('p', { class: 'obras-portada__texto tenue' }, `${t.notaObras} ${t.notaVer} ${t.enDrive} `,
+          el('a', { href: datos.carpeta, target: '_blank', rel: 'noopener' }, t.enDriveEnlace), '.')));
+      pintarObras(t, texto);
+      return;
+    }
 
     main.append(el('section', { class: 'entrega-portada contenedor' },
-      el('span', { class: 'etiqueta' }, `${t.entrega(datos.numero)} · ${datos.fechaEntrega}`),
+      el('span', { class: 'etiqueta' }, [datos.numero ? t.entrega(datos.numero) : null, texto(datos.fechaEntrega)].filter(Boolean).join(' · ')),
       el('div', { class: 'entrega-portada__titulos' },
-        el('h1', {}, datos.titulo),
-        el('p', {}, `${t.para} ${datos.cliente} · ${datos.lugar}, ${datos.fechaRodaje}`)),
+        el('h1', {}, texto(datos.titulo)),
+        el('p', {}, datos.linea ? texto(datos.linea) : `${t.para} ${datos.cliente} · ${[datos.lugar, texto(datos.fechaRodaje)].filter(Boolean).join(', ')}`)),
       el('span', { class: 'linea-laton', 'aria-hidden': 'true' }),
       el('div', { class: 'entrega-portada__fila' },
         el('dl', { class: 'entrega-datos' },
-          el('div', {}, el('dt', {}, t.contenido), el('dd', {}, datos.contenido)),
+          el('div', {}, el('dt', {}, t.contenido), el('dd', {}, texto(datos.contenido))),
           datos.tamano ? el('div', {}, el('dt', {}, t.tamano), el('dd', {}, datos.tamano)) : null,
-          datos.disponibleHasta ? el('div', {}, el('dt', {}, t.hasta), el('dd', {}, datos.disponibleHasta)) : null),
+          datos.disponibleHasta ? el('div', {}, el('dt', {}, t.hasta), el('dd', {}, texto(datos.disponibleHasta))) : null),
         el('a', { class: 'boton', href: datos.carpeta, target: '_blank', rel: 'noopener' }, t.carpeta))));
 
     main.append(el('section', { class: 'entrega-nota contenedor' },
-      el('p', {}, datos.disponibleHasta ? t.nota(datos.disponibleHasta) : t.notaSin),
+      el('p', {}, datos.reenvioHasta ? t.notaReenvio(texto(datos.disponibleHasta), texto(datos.reenvioHasta), texto(datos.guardarAntes)) : datos.disponibleHasta ? t.nota(texto(datos.disponibleHasta)) : t.notaSin),
       el('p', { class: 'etiqueta' }, t.notaDrive),
       el('p', { class: 'etiqueta' }, `${t.ayuda} `, el('a', { class: 'subrayado-fino', href: 'mailto:contacto@moderatostudio.com' }, 'contacto@moderatostudio.com'))));
 
@@ -155,6 +184,55 @@
       main.append(sec);
     }
 
+  }
+
+  function pintarObras(t, texto) {
+    const detalle = v => `${v.duracion} · 4K · ${v.tamano}`;
+    /* Obras: un reproductor por obra, con sus movimientos debajo. Cada vídeo se ve aquí y se descarga con su botón */
+    datos.obras.forEach((o, n) => {
+      const nombreObra = `${o.compositor}, ${texto(o.titulo)}`;
+      const pantalla = el('div', { class: 'entrega-video' });
+      const botones = [];
+      const poner = (id, nombre, reproducir) => {
+        if (reproducir) {
+          pantalla.replaceChildren(el('iframe', { src: vistaPrevia(id), title: nombre, allow: 'autoplay; fullscreen', allowfullscreen: '' }));
+        } else {
+          const img = el('img', { src: miniatura(id, 1600), alt: '', loading: 'lazy', decoding: 'async' });
+          img.addEventListener('error', () => img.remove());
+          const b = el('button', { type: 'button', class: 'entrega-video__ver', 'aria-label': t.verVideo(nombre) }, img, el('span', { class: 'entrega-video__aro' }, t.ver));
+          b.addEventListener('click', () => ver(id, nombre));
+          pantalla.replaceChildren(b);
+        }
+      };
+      const ver = (id, nombre) => {
+        poner(id, nombre, true);
+        botones.forEach(b => {
+          const activo = b.dataset.id === id;
+          b.textContent = activo ? t.viendo : t.ver;
+          b.setAttribute('aria-pressed', String(activo));
+        });
+        const r = pantalla.getBoundingClientRect();
+        if (r.top < 0 || r.bottom > window.innerHeight) pantalla.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      };
+      const fila = (id, titulo, detalle, nombre, principal) => {
+        const b = el('button', { type: 'button', 'data-id': id, 'aria-pressed': 'false', 'aria-label': t.verVideo(nombre) }, t.ver);
+        b.addEventListener('click', () => ver(id, nombre));
+        botones.push(b);
+        return el('li', principal ? { class: 'principal' } : {},
+          el('em', {}, titulo), el('span', { class: 'etiqueta' }, detalle),
+          el('span', { class: 'entrega-lista__acciones' }, b,
+            el('a', { href: descargaDirecta(id), rel: 'noopener', 'aria-label': t.bajarVideo(nombre) }, t.bajar)));
+      };
+      poner(o.id, nombreObra, false);
+      const movs = o.movimientos || [];
+      const lista = el('ul', { class: 'entrega-lista' }, fila(o.id, t.completa, detalle(o), nombreObra, true));
+      movs.forEach(m => lista.append(fila(m.id, texto(m.titulo), detalle(m), `${o.compositor}, ${texto(m.titulo)}`)));
+      main.append(el('section', { class: 'entrega-seccion entrega-obra contenedor' },
+        el('div', { class: 'entrega-titulo' },
+          el('span', { class: 'entrega-titulo__num' }, romano(n)),
+          el('div', {}, el('span', { class: 'etiqueta' }, o.compositor), el('h2', { class: 'titulo-seccion' }, texto(o.titulo)))),
+        pantalla, lista));
+    });
   }
 
   /* Visor: vista previa grande, flechas, teclado, gesto lateral y descarga del original */

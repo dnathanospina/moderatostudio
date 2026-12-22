@@ -26,6 +26,19 @@
 .entrega-lista em { flex: 1 1 280px; font-size: 25px; }
 .entrega-lista a { font-family: var(--sans); font-size: 13px; text-decoration: underline; text-underline-offset: 4px; min-height: 44px; display: inline-flex; align-items: center; }
 
+/* Obras: reproductor con fotograma fijo y lista de movimientos con «Ver» y «Descargar» */
+.entrega-obra .entrega-titulo > div { display: flex; flex-direction: column; gap: 8px; }
+.entrega-obra .titulo-seccion { font-size: clamp(32px, 4vw, 48px); font-style: italic; line-height: 1.1; }
+.entrega-video__ver { position: relative; display: grid; place-items: center; width: 100%; height: 100%; padding: 0; border: 0; background: var(--noche); color: var(--crema); cursor: pointer; overflow: hidden; }
+.entrega-video__ver img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: .8; transition: opacity .3s; }
+.entrega-video__ver:hover img, .entrega-video__ver:focus-visible img { opacity: 1; }
+.entrega-video__aro { position: relative; display: grid; place-items: center; width: 92px; height: 92px; border-radius: 50%; border: 1px solid var(--laton); background: rgba(20, 18, 16, .55); font-family: var(--serif); font-style: italic; font-size: 22px; }
+.entrega-lista__acciones { display: inline-flex; gap: 28px; align-items: center; }
+.entrega-lista button { padding: 0; border: 0; background: none; color: inherit; font-family: var(--sans); font-size: 13px; min-width: 48px; min-height: 44px; text-align: left; cursor: pointer; }
+.entrega-lista button:hover { text-decoration: underline; text-underline-offset: 4px; }
+.entrega-lista button[aria-pressed="true"] { color: var(--laton); }
+@media (max-width: 600px) { .entrega-obra { gap: 28px; } .entrega-obra .entrega-titulo { gap: 16px; } .entrega-obra .entrega-lista li { gap: 4px 24px; padding-inline: 0; } .entrega-obra .entrega-lista em { flex-basis: 100%; font-size: 22px; } .entrega-obra .entrega-lista__acciones { margin-left: auto; } .entrega-video__aro { width: 68px; height: 68px; font-size: 18px; } }
+
 .entrega-fotos { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; }
 .entrega-fotos figure { margin: 0; display: flex; flex-direction: column; gap: 6px; }
 .entrega-fotos button { padding: 0; border: 0; background: var(--panel); cursor: zoom-in; display: block; width: 100%; }
@@ -79,3 +92,23 @@ a.subrayado-fino { text-decoration: underline; text-underline-offset: 3px; color
 .entrega-arriba { position: fixed; right: var(--margen); bottom: calc(24px + env(safe-area-inset-bottom)); z-index: 50; width: 52px; height: 52px; border-radius: 50%; border: 1px solid var(--laton); background: var(--sombra); color: var(--crema); font-family: var(--sans); font-size: 20px; cursor: pointer; }
 .entrega-arriba[hidden] { display: none; }
 @media (max-width: 600px) { .entrega-portada { padding-block: 56px 72px; gap: 28px; } .entrega-nota { margin-top: -24px; } }
+
+/* Entrega por obras: cabecera sobria, sin botón, líneas ni fila de datos. El <body> lleva la clase «entrega-obras». */
+.obras-portada { padding-block: clamp(88px, 12vw, 168px) clamp(88px, 11vw, 144px); text-align: center; }
+.obras-portada h1 { font-size: clamp(56px, 9vw, 128px); line-height: 1; }
+.obras-portada__linea { margin-top: 20px; font-style: italic; font-size: clamp(21px, 2.2vw, 30px); line-height: 1.3; color: var(--arena); }
+.obras-portada__texto { max-width: 640px; margin: 20px auto 0; font-size: var(--t-texto); line-height: 1.6; color: var(--arena); text-wrap: pretty; }
+.obras-portada__linea + .obras-portada__texto { margin-top: clamp(48px, 6vw, 80px); }
+.obras-portada__texto.tenue { color: var(--piedra); }
+.obras-portada a { color: var(--crema); font-style: italic; }
+.obras-portada a:hover { color: var(--laton); }
+
+.entrega-obras .cabecera .nav__sep, .entrega-obras .entrega-arriba { display: none; }
+.entrega-obras .entrega-clave { max-width: none; margin-left: auto; text-align: center; align-items: center; justify-content: center; }
+.entrega-obras .entrega-clave .linea-laton { display: none; }
+.entrega-obras .entrega-clave label[for="clave"] { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.entrega-obras .entrega-clave__form { align-items: center; }
+.entrega-obras .entrega-clave__fila { flex-direction: column; align-items: center; gap: 12px; }
+.entrega-obras .entrega-clave__fila input { flex: none; width: min(320px, 80vw); border: 0; border-bottom: 1px solid var(--piedra); padding: 0; text-align: center; font-family: var(--serif); font-size: 24px; }
+.entrega-obras .entrega-clave__fila .boton { background: none; color: var(--crema); font-family: var(--serif); font-weight: 400; font-style: italic; font-size: 26px; }
+.entrega-obras .entrega-clave__fila .boton:hover { color: var(--laton); }
