@@ -6,7 +6,8 @@ Cada entrega es una carpeta dentro de `entregas/` con un nombre difícil de adiv
 
 ## Crear una entrega
 
-1. En Google Drive (cuenta moderatostudio.es@gmail.com), crear una carpeta para la entrega y subir los archivos.
+1. En Google Drive (cuenta de entregas, entregas.moderato@gmail.com), crear en Mi unidad una carpeta `Cliente - Proyecto Año` y subir solo el material final.
+   Brutos y tomas van en la cuenta general. Normas completas en el proyecto *Moderato Studio* de Claude, documento `identidad/03-cuenta-de-entregas.md`.
 2. Compartir la carpeta como «Cualquier persona con el enlace · Lector».
 3. Copiar `entregas/plantilla/` con el nombre nuevo.
 4. En el `index.html` copiado, cambiar solo el bloque `<script type="application/json" id="entrega">`:
