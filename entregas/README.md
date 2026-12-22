@@ -1,19 +1,23 @@
 # Entregas a clientes (opción A · Google Drive)
 
 Cada entrega es una carpeta dentro de `entregas/` con un nombre difícil de adivinar, por ejemplo
-`entregas/014-garcia-k7f3/`. La dirección que se manda al cliente es
-`https://moderatostudio.com/entregas/014-garcia-k7f3/`.
+`entregas/3650ebc5a1/`, sin el nombre del cliente. La dirección que se manda al cliente es
+`https://moderatostudio.com/entregas/3650ebc5a1/`.
+
+**Norma para todas las entregas:** los archivos se suben al Drive de la cuenta de entregas, la carpeta se comparte con la
+cuenta principal de Moderato y se crea aquí una página privada **con contraseña** que presenta ese mismo contenido con la
+estética de la web. Al cliente se le manda la página, no el enlace de Drive.
 
 ## Crear una entrega
 
 1. En Google Drive (cuenta de entregas, entregas.moderato@gmail.com), crear en Mi unidad una carpeta `Cliente - Proyecto Año` y subir solo el material final.
    Brutos y tomas van en la cuenta general. Normas completas en el proyecto *Moderato Studio* de Claude, documento `identidad/03-cuenta-de-entregas.md`.
-2. Compartir la carpeta como «Cualquier persona con el enlace · Lector».
-3. Copiar `entregas/plantilla/` con el nombre nuevo.
-4. En el `index.html` copiado, cambiar solo el bloque `<script type="application/json" id="entrega">`:
+2. Compartir la carpeta con la cuenta principal (moderatostudio.es@gmail.com) y como «Cualquier persona con el enlace · Lector»
+   (sin esto último, la página no puede mostrar los vídeos ni las fotos).
+3. Crear la página y cifrarla como se explica en «Entrega con contraseña». Los datos son los del bloque `entrega` de la plantilla:
    título, cliente, fechas, enlace de la carpeta y los ID de vídeos, fotos y archivos.
    El ID de un archivo es la parte del enlace entre `/d/` y `/view`.
-5. Subir los cambios. La página no aparece en buscadores (`noindex` y `robots.txt`) ni en el menú.
+4. La página no aparece en buscadores (`noindex` y `robots.txt`) ni en el menú.
 
 ## Cerrar una entrega
 
