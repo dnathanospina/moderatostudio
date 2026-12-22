@@ -54,6 +54,8 @@ El `<body>` de la página lleva `class="entrega-obras"`.
 - `titulo`, `contenido` y las fechas admiten `{ "es": …, "en": … }`. `numero` y `lugar` son opcionales. `movimientos` también.
 - `linea` sustituye la línea bajo el título («Cliente · fecha · lugar»). `reenvioHasta` (con `guardarAntes`) añade el plazo en que podemos
   volver a enviar el material por enlace cuando ya no está en la nube.
+- `foto` (en cada obra): fotograma propio como `data:image/jpeg;base64,…` (1600 × 900, unos 90 KB); va cifrado con lo demás. Hace falta si el vídeo
+  empieza con fundido desde negro, porque la miniatura de Drive es su primer fotograma y sale negra.
 - «Descargar» baja el archivo directamente, sin salir de la página. El fotograma y el reproductor son los de Drive, que tarda un rato
   en procesar los vídeos recién subidos; la descarga funciona desde el principio.
 
