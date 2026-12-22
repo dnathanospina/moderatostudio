@@ -197,7 +197,7 @@
         if (reproducir) {
           pantalla.replaceChildren(el('iframe', { src: vistaPrevia(id), title: nombre, allow: 'autoplay; fullscreen', allowfullscreen: '' }));
         } else {
-          const img = el('img', { src: o.foto || miniatura(id, 1600), alt: '', loading: 'lazy', decoding: 'async' });
+          const img = el('img', { alt: '', loading: o.foto ? 'eager' : 'lazy', src: o.foto || miniatura(id, 1600) });
           img.addEventListener('error', () => img.remove());
           const b = el('button', { type: 'button', class: 'entrega-video__ver', 'aria-label': t.verVideo(nombre) }, img, el('span', { class: 'entrega-video__aro' }, t.ver));
           b.addEventListener('click', () => ver(id, nombre));
