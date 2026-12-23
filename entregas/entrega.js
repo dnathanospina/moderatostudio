@@ -396,8 +396,10 @@
       e.preventDefault();
       aviso.textContent = ''; entrar.disabled = true; entrar.textContent = t.claveAbriendo;
       try {
-        const d = await descifrar(campo.value);
-        if (recordar.checked) { try { localStorage.setItem(llaveGuardada, campo.value); } catch (x) {} }
+        /* Primero tal cual; si no abre, sin espacios y en minúsculas, por si el móvil pone mayúsculas o se escribe separada */
+        let usada = campo.value;
+        const d = await descifrar(usada).catch(() => { usada = campo.value.replace(/\s+/g, '').toLowerCase(); return descifrar(usada); });
+        if (recordar.checked) { try { localStorage.setItem(llaveGuardada, usada); } catch (x) {} }
         abrirCon(d);
       } catch (x) {
         aviso.textContent = t.claveMal; entrar.disabled = false; entrar.textContent = t.claveEntrar;

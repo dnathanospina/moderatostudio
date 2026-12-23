@@ -56,6 +56,7 @@ El `<body>` de la página lleva `class="entrega-obras"`.
   volver a enviar el material por enlace cuando ya no está en la nube.
 - `foto` (en cada obra): fotograma propio como `data:image/jpeg;base64,…` (1600 × 900, unos 90 KB); va cifrado con lo demás. Hace falta si el vídeo
   empieza con fundido desde negro, porque la miniatura de Drive es su primer fotograma y sale negra.
+- Contraseña: cifrar con ella en minúsculas y sin espacios; así la página la acepta escrita de cualquier forma.
 - `web` (en cada obra) e `inicio` (en cada movimiento, en segundos): reproductor propio en 1080p, troceado y cifrado. Se prepara con
   `entregas/preparar_video.py` (instrucciones dentro) y va en `entregas/<codigo>/v/`. No usar el de Drive: en marcos pequeños descoloca los
   controles y tarda horas en procesar. Unos 12 MB por minuto; GitHub Pages admite 1 GB en total, así que hay que retirar las entregas vencidas.
