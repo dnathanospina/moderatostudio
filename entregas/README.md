@@ -61,6 +61,8 @@ El `<body>` de la página lleva `class="entrega-obras"`.
   `entregas/preparar_video.py` (instrucciones dentro) y va en `entregas/<codigo>/v/`. No usar el de Drive: en marcos pequeños descoloca los
   controles y tarda horas en procesar. Unos 12 MB por minuto; GitHub Pages admite 1 GB en total, así que hay que retirar las entregas vencidas.
   El reproductor usa `assets/vendor/hls.light` (hls.js, licencia Apache 2.0).
+- `extra` (opcional, junto a `obras`): un vídeo vertical suelto para redes sociales, al final de la página. Lleva `etiqueta`, `titulo`, `texto`, `nombre`,
+  `duracion`, `formato`, `tamano`, `foto` (900 × 1600), `web` (como en las obras, a 1080 × 1920) e `id` de Drive; sin `id` no aparece «Descargar».
 - «Descargar» baja el archivo directamente, sin salir de la página. El fotograma y el reproductor son los de Drive, que tarda un rato
   en procesar los vídeos recién subidos; la descarga funciona desde el principio.
 

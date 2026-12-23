@@ -280,6 +280,42 @@
           el('div', {}, el('span', { class: 'etiqueta' }, o.compositor), el('h2', { class: 'titulo-seccion' }, texto(o.titulo)))),
         pantalla, lista));
     });
+    if (datos.extra) pintarExtra(datos.extra, t, texto);
+  }
+
+  /* Añadido: un vídeo vertical suelto (redes sociales), al final de las obras. Sin «id» de Drive no muestra «Descargar» */
+  function pintarExtra(x, t, texto) {
+    const nombre = texto(x.nombre);
+    const pantalla = el('div', { class: 'entrega-video entrega-video--vertical' });
+    let propio = null;
+    const b = el('button', { type: 'button', 'aria-pressed': 'false', 'aria-label': t.verVideo(nombre) }, t.ver);
+    const ver = () => {
+      if (!propio) {
+        propio = reproductor(x.web, x.foto, nombre, 0, () => {
+          if (x.id) pantalla.replaceChildren(el('iframe', { src: vistaPrevia(x.id), title: nombre, allow: 'autoplay; fullscreen', allowfullscreen: '' }));
+        });
+        pantalla.replaceChildren(propio);
+      }
+      propio.play().catch(() => {});
+      b.textContent = t.viendo; b.setAttribute('aria-pressed', 'true');
+      const r = pantalla.getBoundingClientRect();
+      if (r.top < 0 || r.bottom > window.innerHeight) pantalla.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    };
+    b.addEventListener('click', ver);
+    const empezar = el('button', { type: 'button', class: 'entrega-video__ver', 'aria-label': t.verVideo(nombre) },
+      el('img', { alt: '', src: x.foto }), el('span', { class: 'entrega-video__aro' }, t.ver));
+    empezar.addEventListener('click', ver);
+    pantalla.append(empezar);
+    main.append(el('section', { class: 'entrega-seccion entrega-obra entrega-extra contenedor' },
+      el('div', { class: 'entrega-titulo' },
+        el('span', { class: 'entrega-titulo__num' }, romano(datos.obras.length)),
+        el('div', {}, el('span', { class: 'etiqueta' }, texto(x.etiqueta)), el('h2', { class: 'titulo-seccion' }, texto(x.titulo)))),
+      el('p', { class: 'entrega-extra__texto' }, texto(x.texto)),
+      pantalla,
+      el('ul', { class: 'entrega-lista' }, el('li', { class: 'principal' },
+        el('em', {}, nombre), el('span', { class: 'etiqueta' }, `${x.duracion} · ${x.formato} · ${x.tamano}`),
+        el('span', { class: 'entrega-lista__acciones' }, b,
+          x.id ? el('a', { href: descargaDirecta(x.id), rel: 'noopener', 'aria-label': t.bajarVideo(nombre) }, t.bajar) : null)))));
   }
 
   /* Visor: vista previa grande, flechas, teclado, gesto lateral y descarga del original */

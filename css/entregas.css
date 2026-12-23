@@ -113,3 +113,7 @@ a.subrayado-fino { text-decoration: underline; text-underline-offset: 3px; color
 .entrega-obras .entrega-clave__fila input { flex: none; width: min(320px, 80vw); border: 0; border-bottom: 1px solid var(--piedra); padding: 0; text-align: center; font-family: var(--serif); font-size: 24px; }
 .entrega-obras .entrega-clave__fila .boton { background: none; color: var(--crema); font-family: var(--serif); font-weight: 400; font-style: italic; font-size: 26px; }
 .entrega-obras .entrega-clave__fila .boton:hover { color: var(--laton); }
+
+/* Añadido vertical (redes sociales) al final de una entrega por obras */
+.entrega-video--vertical { aspect-ratio: 9 / 16; width: min(100%, 420px, calc(82vh * 9 / 16)); margin-inline: auto; }
+.entrega-extra__texto { max-width: 640px; font-size: var(--t-texto); line-height: 1.6; color: var(--arena); text-wrap: pretty; }
