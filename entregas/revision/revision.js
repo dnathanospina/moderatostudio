@@ -35,6 +35,12 @@
       claveTitulo: 'Revisión de tomas', claveTexto: 'Escribe la contraseña que te hemos enviado para escuchar las tomas.',
       claveCampo: 'Contraseña', claveEntrar: 'Entrar', claveRecordar: 'Recordar en este dispositivo',
       claveMal: 'La contraseña no es correcta.', claveAbriendo: 'Abriendo…',
+      cerradaTitulo: 'La revisión ha terminado',
+      cerrada: {
+        edicion: 'Las tomas ya están elegidas y la grabación está en proceso de edición. Te escribiremos cuando esté lista.',
+        editada: 'Las tomas ya están elegidas y la grabación está editada. El trabajo terminado se entrega en una página aparte, con su propio enlace.',
+        entregada: 'Las tomas ya están elegidas, la grabación está editada y el trabajo se ha entregado. Lo encontrarás en la página de entrega que te enviamos.'
+      },
       arriba: 'Volver arriba'
     },
     en: {
@@ -66,6 +72,12 @@
       claveTitulo: 'Take review', claveTexto: 'Enter the password we sent you to listen to the takes.',
       claveCampo: 'Password', claveEntrar: 'Enter', claveRecordar: 'Remember on this device',
       claveMal: 'That password is not correct.', claveAbriendo: 'Opening…',
+      cerradaTitulo: 'The review is closed',
+      cerrada: {
+        edicion: 'The takes have been chosen and the recording is being edited. We will write to you when it is ready.',
+        editada: 'The takes have been chosen and the recording has been edited. The finished work is delivered on a separate page, with its own link.',
+        entregada: 'The takes have been chosen, the recording has been edited and the work has been delivered. You will find it on the delivery page we sent you.'
+      },
       arriba: 'Back to top'
     }
   };
@@ -412,14 +424,27 @@
     campo.focus({ preventScroll: true });
   }
 
+  /* Revisión cerrada: <body data-estado="edicion | editada | entregada">. Quien abre la página ve solo en qué punto está
+     el trabajo. El estudio sigue entrando, con su contraseña, añadiendo #estudio a la dirección */
+  const estado = document.body.dataset.estado;
+  const cerrada = () => Boolean(estado) && location.hash !== '#estudio';
+  function pintarCerrada() {
+    const t = T[lang];
+    main.replaceChildren(el('section', { class: 'revision-cerrada contenedor' },
+      el('h1', {}, t.cerradaTitulo), el('p', {}, t.cerrada[estado] || t.cerrada.edicion)));
+  }
+  if (estado) window.addEventListener('hashchange', () => location.reload());
+
   document.querySelector('[data-idioma-revision]').addEventListener('click', () => {
     lang = lang === 'es' ? 'en' : 'es';
     guardar('idioma', lang);
-    if (datos) pintar(); else pedirClave();
+    if (cerrada()) { pintar(); pintarCerrada(); } else if (datos) pintar(); else pedirClave();
   });
 
   const guardada = leer(llaveGuardada);
-  if (guardada) {
+  if (cerrada()) {
+    pintar(); pintarCerrada();
+  } else if (guardada) {
     descifrar(guardada).then(d => { datos = d; pintar(); }).catch(() => { quitar(llaveGuardada); pedirClave(); });
   } else {
     pedirClave();

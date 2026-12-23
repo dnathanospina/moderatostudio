@@ -123,6 +123,10 @@ dentro del archivo si comparte archivo con otra, y comentarios del cliente). Se 
 
 ### Cerrar una revisión
 
+Cuando el cliente ya ha enviado su selección, poner en la página `<body data-page="revision" data-estado="…">` con `edicion`, `editada` o
+`entregada`: quien la abra verá solo en qué punto está el trabajo. Cambiar a la vez la contraseña (`--cambiar-clave`). El estudio sigue
+entrando con la nueva en `…/tomas-<codigo>/#estudio`.
+
 Borrar `entregas/tomas-<codigo>/` cuando el cliente ya haya elegido y la edición esté entregada. Los originales siguen en disco y en Drive.
 
 ### Archivos y límites
