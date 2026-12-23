@@ -28,7 +28,7 @@
       claveMal: 'La contraseña no es correcta.', claveAbriendo: 'Abriendo…',
       ver: 'Ver', viendo: 'Viendo', completa: 'Obra completa', bajar: 'Descargar',
       verVideo: x => `Ver ${x}`, bajarVideo: x => `Descargar ${x}`,
-      notaVer: 'Al verlos en esta página, la imagen se adapta a la conexión y puede verse con menos detalle.',
+      notaVer: 'En esta página se ven en 1080p, para que carguen bien en cualquier dispositivo.',
       notaObras: 'Cada vídeo se descarga con su botón, en 4K y calidad original. Son archivos grandes: mejor desde un ordenador y con una buena conexión.',
       enDrive: 'También están todos juntos en', enDriveEnlace: 'la carpeta de Google Drive'
     },
@@ -56,7 +56,7 @@
       claveMal: 'That password is not correct.', claveAbriendo: 'Opening…',
       ver: 'Watch', viendo: 'Playing', completa: 'Complete work', bajar: 'Download',
       verVideo: x => `Watch ${x}`, bajarVideo: x => `Download ${x}`,
-      notaVer: 'When watched on this page, the picture adapts to your connection and may show less detail.',
+      notaVer: 'On this page they play in 1080p, so they load well on any device.',
       notaObras: 'Each video has its own download button, in original 4K quality. The files are large: a computer and a good connection are best.',
       enDrive: 'They are also all together in', enDriveEnlace: 'the Google Drive folder'
     }
@@ -112,6 +112,8 @@
         el('p', { class: 'obras-portada__texto' }, t.notaReenvio(texto(datos.disponibleHasta), texto(datos.reenvioHasta), texto(datos.guardarAntes))),
         el('p', { class: 'obras-portada__texto tenue' }, `${t.notaObras} ${t.notaVer} ${t.enDrive} `,
           el('a', { href: datos.carpeta, target: '_blank', rel: 'noopener' }, t.enDriveEnlace), '.')));
+      /* El reproductor se carga antes de pulsar «Ver»: así el vídeo arranca en el propio toque, como exigen los móviles */
+      if (datos.obras.some(o => o.web) && !document.getElementById('hls')) document.head.append(el('script', { id: 'hls', src: '../../assets/vendor/hls.light-1.7.5.min.js' }));
       pintarObras(t, texto);
       return;
     }
@@ -186,6 +188,35 @@
 
   }
 
+  /* Reproductor propio: vídeo ligero troceado y cifrado (entregas/preparar_video.py). La clave viene en los datos,
+     que ya se han abierto con la contraseña. Si el navegador no puede, se usa el reproductor de Drive */
+  function reproductor(web, foto, nombre, inicio, siFalla) {
+    const carpeta = new URL(web.carpeta + '/', location.href).href;
+    const lista = ['#EXTM3U', '#EXT-X-VERSION:3', '#EXT-X-PLAYLIST-TYPE:VOD', '#EXT-X-MEDIA-SEQUENCE:0',
+      `#EXT-X-TARGETDURATION:${Math.ceil(Math.max(...web.trozos))}`,
+      `#EXT-X-KEY:METHOD=AES-128,URI="data:application/octet-stream;base64,${web.clave}"`,
+      ...web.trozos.map((d, i) => `#EXTINF:${d},\n${carpeta}${String(i).padStart(3, '0')}.ts`), '#EXT-X-ENDLIST'].join('\n');
+    const video = el('video', { controls: '', playsinline: '', preload: 'auto', 'aria-label': nombre });
+    if (foto) video.poster = foto;
+    video.addEventListener('play', () => document.querySelectorAll('.entrega-video video').forEach(v => { if (v !== video) v.pause(); }));
+    if (window.Hls && window.Hls.isSupported()) {
+      const hls = new window.Hls({ startPosition: inicio, maxBufferLength: 40, backBufferLength: 60 });
+      let intentos = 0;
+      hls.on(window.Hls.Events.ERROR, (_, e) => {
+        if (!e.fatal) return;
+        if (e.type === 'mediaError' && intentos++ < 2) { hls.recoverMediaError(); return; }
+        hls.destroy(); siFalla();
+      });
+      hls.loadSource(URL.createObjectURL(new Blob([lista], { type: 'application/vnd.apple.mpegurl' })));
+      hls.attachMedia(video);
+    } else {
+      video.addEventListener('loadedmetadata', () => { if (inicio) video.currentTime = inicio; }, { once: true });
+      video.addEventListener('error', siFalla, { once: true });
+      video.src = 'data:application/vnd.apple.mpegurl;base64,' + btoa(lista);
+    }
+    return video;
+  }
+
   function pintarObras(t, texto) {
     const detalle = v => `${v.duracion} · 4K · ${v.tamano}`;
     /* Obras: un reproductor por obra, con sus movimientos debajo. Cada vídeo se ve aquí y se descarga con su botón */
@@ -193,27 +224,45 @@
       const nombreObra = `${o.compositor}, ${texto(o.titulo)}`;
       const pantalla = el('div', { class: 'entrega-video' });
       const botones = [];
-      const poner = (id, nombre, reproducir) => {
-        if (reproducir) {
-          pantalla.replaceChildren(el('iframe', { src: vistaPrevia(id), title: nombre, allow: 'autoplay; fullscreen', allowfullscreen: '' }));
-        } else {
-          const img = el('img', { alt: '', loading: o.foto ? 'eager' : 'lazy', src: o.foto || miniatura(id, 1600) });
-          img.addEventListener('error', () => img.remove());
-          const b = el('button', { type: 'button', class: 'entrega-video__ver', 'aria-label': t.verVideo(nombre) }, img, el('span', { class: 'entrega-video__aro' }, t.ver));
-          b.addEventListener('click', () => ver(id, nombre));
-          pantalla.replaceChildren(b);
-        }
+      const movs = o.movimientos || [];
+      const marcar = id => botones.forEach(b => {
+        const activo = b.dataset.id === id;
+        if ((b.getAttribute('aria-pressed') === 'true') === activo) return;
+        b.textContent = activo ? t.viendo : t.ver;
+        b.setAttribute('aria-pressed', String(activo));
+      });
+      let propio = null, porMovimientos = false;
+      const enDrive = (id, nombre) => {
+        propio = null;
+        pantalla.replaceChildren(el('iframe', { src: vistaPrevia(id), title: nombre, allow: 'autoplay; fullscreen', allowfullscreen: '' }));
       };
       const ver = (id, nombre) => {
-        poner(id, nombre, true);
-        botones.forEach(b => {
-          const activo = b.dataset.id === id;
-          b.textContent = activo ? t.viendo : t.ver;
-          b.setAttribute('aria-pressed', String(activo));
-        });
+        const mov = movs.find(m => m.id === id), inicio = mov ? mov.inicio || 0 : 0;
+        porMovimientos = Boolean(mov);
+        if (!o.web) {
+          enDrive(id, nombre);
+        } else if (propio) {
+          propio.currentTime = inicio;
+          propio.play().catch(() => {});
+        } else {
+          propio = reproductor(o.web, o.foto, nombreObra, inicio, () => enDrive(id, nombre));
+          propio.addEventListener('timeupdate', () => {
+            if (!porMovimientos) return;
+            const actual = movs.filter(m => m.inicio <= propio.currentTime + 0.3).pop();
+            if (actual) marcar(actual.id);
+          });
+          pantalla.replaceChildren(propio);
+          propio.play().catch(() => {});
+        }
+        marcar(id);
         const r = pantalla.getBoundingClientRect();
         if (r.top < 0 || r.bottom > window.innerHeight) pantalla.scrollIntoView({ behavior: 'smooth', block: 'center' });
       };
+      const portada = el('img', { alt: '', loading: o.foto ? 'eager' : 'lazy', src: o.foto || miniatura(o.id, 1600) });
+      portada.addEventListener('error', () => portada.remove());
+      const empezar = el('button', { type: 'button', class: 'entrega-video__ver', 'aria-label': t.verVideo(nombreObra) }, portada, el('span', { class: 'entrega-video__aro' }, t.ver));
+      empezar.addEventListener('click', () => ver(o.id, nombreObra));
+      pantalla.append(empezar);
       const fila = (id, titulo, detalle, nombre, principal) => {
         const b = el('button', { type: 'button', 'data-id': id, 'aria-pressed': 'false', 'aria-label': t.verVideo(nombre) }, t.ver);
         b.addEventListener('click', () => ver(id, nombre));
@@ -223,8 +272,6 @@
           el('span', { class: 'entrega-lista__acciones' }, b,
             el('a', { href: descargaDirecta(id), rel: 'noopener', 'aria-label': t.bajarVideo(nombre) }, t.bajar)));
       };
-      poner(o.id, nombreObra, false);
-      const movs = o.movimientos || [];
       const lista = el('ul', { class: 'entrega-lista' }, fila(o.id, t.completa, detalle(o), nombreObra, true));
       movs.forEach(m => lista.append(fila(m.id, texto(m.titulo), detalle(m), `${o.compositor}, ${texto(m.titulo)}`)));
       main.append(el('section', { class: 'entrega-seccion entrega-obra contenedor' },
