@@ -6,6 +6,8 @@ const EN = {
   'nav.inicio': 'Home',
   'nav.obras': 'Works',
   'nav.contacto': 'Contact',
+  'nav.rodajes': 'Films',
+  'nav.redes': 'Contact and social media',
   'nav.principal': 'Main',
   'nav.pie': 'Footer',
   'nav.inicioMarca': 'Moderato Studio, home',

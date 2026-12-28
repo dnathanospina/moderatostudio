@@ -1,0 +1,39 @@
+/* Moderato Studio — portada (index.html). Colores y fuentes: tokens.css. El resto de páginas no carga este archivo. */
+
+/* svh: en el móvil, la barra del navegador no tapa el menú */
+.inicio .portada { height: 100vh; height: 100svh; display: flex; flex-direction: column; justify-content: flex-end; padding: clamp(20px, 3.4vw, 48px); }
+/* Sombra al pie del vídeo, para que se lean el logotipo y el menú sobre los planos claros */
+.inicio .portada::after { content: ''; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(to top, color-mix(in srgb, var(--noche) 62%, transparent), transparent 42%); }
+
+/* El logotipo empieza pequeño, encima del menú, y crece al deslizar: js/inicio.js cambia --k. Se agranda de verdad, sin transform, para que quede nítido */
+.logo-inicio { position: relative; z-index: 2; width: max-content; margin: 0 auto 22px; display: flex; align-items: center; gap: calc(13px * var(--k, 1)); }
+.logo-inicio .m { width: calc(122px * var(--k, 1)); max-width: none; height: auto; }
+.logo-inicio .logotipo__texto { font-size: calc(13px * var(--k, 1)); }
+
+.menu-inicio { position: relative; z-index: 1; display: flex; flex-wrap: wrap; justify-content: center; gap: 0 clamp(14px, 2.1vw, 30px); font-size: 20px; }
+.menu-inicio a { min-height: 44px; display: inline-flex; align-items: center; }
+
+/* Rodajes: fotogramas a todo el ancho, con el título sobre la imagen */
+.rodajes { padding-top: clamp(72px, 9vw, 130px); }
+.rodaje { position: relative; min-width: 0; overflow: hidden; background: var(--panel); }
+.rodaje::after { content: ''; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(to top, color-mix(in srgb, var(--noche) 80%, transparent), transparent 42%); }
+.rodaje img { width: 100%; object-fit: cover; }
+.rodaje--ancho img { aspect-ratio: 2.1 / 1; min-height: 340px; object-position: 50% 30%; }
+.rodaje__texto { position: absolute; z-index: 1; left: 0; right: 0; bottom: 0; padding: clamp(20px, 3.4vw, 48px); display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 4px 32px; }
+.rodaje__texto h2 { font-style: italic; font-size: clamp(38px, 5.6vw, 82px); }
+.rodaje__ep { font-size: 24px; line-height: 1.5; }
+.rodajes__par { display: flex; flex-wrap: wrap; }
+.rodajes__par .rodaje:first-child { flex: 1000 1 460px; }
+.rodajes__par .rodaje:last-child { flex: 560 1 280px; }
+.rodajes__par img { height: 100%; min-height: 300px; aspect-ratio: 16 / 9; }
+.rodajes__par .rodaje:last-child img { aspect-ratio: 1 / 1; object-position: 48% 50%; }
+@media (max-width: 760px) { .rodajes__par .rodaje:first-child, .rodajes__par .rodaje:last-child { flex: 1 1 100%; } }
+
+/* Cierre: contacto en iconos y la M pequeña, sobre fondo oscuro */
+.cierre { padding: clamp(110px, 12vw, 176px) 20px 72px; display: flex; flex-direction: column; align-items: center; gap: 72px; }
+.cierre__iconos { display: flex; gap: clamp(20px, 3vw, 44px); }
+.cierre__iconos a { width: 56px; height: 56px; display: flex; align-items: center; justify-content: center; transition: color .2s; }
+.cierre__iconos a:hover { color: var(--laton); opacity: 1; }
+.cierre__iconos svg { width: 32px; height: 32px; fill: none; stroke: currentColor; stroke-width: 1.4; stroke-linecap: round; stroke-linejoin: round; }
+.cierre__firma { display: flex; flex-direction: column; align-items: center; gap: 22px; }
+.cierre__firma .m { width: 104px; height: auto; }

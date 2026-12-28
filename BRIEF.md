@@ -7,7 +7,7 @@ Diseño de referencia: lienzo *Moderato Studio — paquete completo para revisi�
 Un sello de **ensayos audiovisuales**: piezas sobre lo que ocurre alrededor de una obra musical (el estudio, los lugares, los libros), escritas antes de rodar y filmadas con calidad de cine. No es una agencia: la web es un catálogo de obras. **Sin servicios ni precios.** La marca no se liga a una persona.
 
 ## Estructura
-- `index.html` — Portada a pantalla completa (vídeo de fondo + logotipo) · Conoce Moderato · carrusel grande de fotogramas de *Mientras nadie aplaude*: cuatro, sin más (Ep. III ×2, Ep. I, Ep. II) · Obras (lista con números romanos) · Fotogramas (galería sencilla: dos fotogramas de rodaje, centrados y sin flechas) · pie crema con contacto.
+- `index.html` — Portada (rediseño del 28/12/2026, estilos en `css/inicio.css` y `js/inicio.js`): vídeo de fondo a pantalla completa con el logotipo pequeño justo encima del menú, abajo en el centro; al deslizar, el logotipo crece y el menú se desvanece · Rodajes (*Mientras nadie aplaude*: Ep. III a todo el ancho; Ep. II y Ep. I debajo) · cierre oscuro con tres iconos (correo, Instagram, YouTube) y la M pequeña. Sin «Conoce Moderato», sin «Esto es Moderato Studio», sin carrusel, sin rayas en el menú y sin pie crema con la M gigante.
 - `obras/hortus-conclusus.html` — Página de obra: portada con vídeo de fondo y, debajo, la ficha (Mod. I, título provisional, en investigación). Cuando haya vídeo, sustituir el bloque `.obra-video__cine` por el reproductor de YouTube (barras 2,39:1).
 - `entregas/` — Entregas privadas a clientes (opción A, Google Drive) y **revisiones de tomas** (`entregas/tomas-<codigo>/`: el cliente escucha los brutos en FLAC sin pérdida, con contraseña, y elige una toma por pieza). Toda revisión de brutos con un cliente se hace aquí, con `entregas/cifrar_revision.py`. Ver `entregas/README.md`. No se indexan (`noindex` + `robots.txt`) ni aparecen en el menú.
 - `portafolio/` — Portafolio privado «Escucha · Moderato» (solo por enlace, `noindex`, fuera del menú y excluido en `robots.txt`): muestras de *Audio y vídeo* y de *Audio*, con la estética de la portada. Sin nombres, repertorio ni precios. Ver `portafolio/README.md`. Estilos en `css/portafolio.css`; inglés en `js/main.js` (claves `porta.*`).
@@ -56,6 +56,10 @@ Cormorant Garamond (títulos y texto) y Hanken Grotesk (logotipo, etiquetas, dat
 El correo de contacto es **contacto@moderatostudio.com**: reenvío de Namecheap (Redirect Email) hacia moderatostudio.es@gmail.com, con MX y SPF de Namecheap ya activos. Aparece en `index.html`, `obras/*.html`, `entregas/plantilla/index.html`, `entregas/entrega.js` y `portafolio/`.
 
 ## Pendiente
+- **Portada, sección «Grabación de piano»**: falta el vídeo y confirmar los datos de la ficha. Va en Rodajes, a todo el ancho, debajo de *Mientras nadie aplaude*. Diseño en el lienzo de Claude.
+- **Portada, sección «Fotografía»**: faltan las fotos de sesiones (unas cinco, horizontales y verticales). Va después de Rodajes y se añade al menú.
+- Llevar el nuevo estilo a `obras/`, `portafolio/` y `entregas/`, que conservan el anterior.
+- *Hortus conclusus* está aplazado: su página sigue publicada, pero la portada ya no la enlaza.
 - Enviar desde contacto@moderatostudio.com en Gmail («Enviar como»), si se quiere responder con esa dirección.
 - Aviso legal y política de privacidad: requieren los datos del titular (nombre o razón social, NIF, domicilio). Añadir la página y su enlace en el pie.
 - Fotogramas en mayor resolución para los episodios I y II del carrusel superior y los `rodaje-*.jpg` (capturas de 800 px; los dos de la galería se ven algo blandos a ese tamaño); sacarlos de los másteres originales, como los `intro-*.jpg`.

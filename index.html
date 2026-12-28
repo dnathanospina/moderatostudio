@@ -17,138 +17,69 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Hanken+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/tokens.css?v=202611301530">
-  <link rel="stylesheet" href="css/style.css?v=202611301530">
-  <script src="js/main.js?v=202611301530" defer></script>
+  <link rel="stylesheet" href="css/tokens.css?v=202612282110">
+  <link rel="stylesheet" href="css/style.css?v=202612282110">
+  <link rel="stylesheet" href="css/inicio.css?v=202612282110">
+  <script src="js/main.js?v=202612282110" defer></script>
+  <script src="js/inicio.js?v=202612282110" defer></script>
   <script>document.documentElement.classList.add('js')</script>
 </head>
-<body data-page="inicio">
-
-  <header class="cabecera">
-    <div class="contenedor">
-      <a href="#inicio" data-i18n="nav.inicio">Inicio</a>
-      <nav class="nav" aria-label="Principal" data-i18n-attr="aria-label:nav.principal">
-        <a href="#obras" data-i18n="nav.obras">Obras</a>
-        <span class="nav__sep" aria-hidden="true"></span>
-        <a href="#fotogramas" data-i18n="nav.fotogramas">Fotogramas</a>
-        <span class="nav__sep" aria-hidden="true"></span>
-        <a href="#contacto" data-i18n="nav.contacto">Contacto</a>
-        <span class="nav__sep" aria-hidden="true"></span>
-        <button type="button" class="idioma" data-cambiar-idioma>EN</button>
-      </nav>
-    </div>
-  </header>
+<body class="inicio" data-page="inicio">
 
   <main>
     <section id="inicio" class="portada" aria-label="Portada" data-i18n-attr="aria-label:portada.aria">
       <video class="portada__imagen portada__video" data-paralaje data-fondo-video autoplay muted loop playsinline preload="auto" poster="assets/img/portada-fondo.jpg?v=3" aria-hidden="true" tabindex="-1" disablepictureinpicture disableremoteplayback x-webkit-airplay="deny" controlslist="nodownload nofullscreen noremoteplayback noplaybackrate">
         <source src="assets/video/portada-fondo.mp4?v=3" type="video/mp4">
       </video>
-      <div class="portada__marca" data-desvanecer>
-        <h1 class="logotipo">
-          <img class="m" src="assets/marca/m-crema.svg" alt="" width="1223" height="466">
-          <span class="logotipo__texto">MODERATO<br>STUDIO</span>
-          <span class="sr-only">Moderato Studio</span>
-        </h1>
-      </div>
+      <h1 class="logo-inicio" data-crece>
+        <img class="m" src="assets/marca/m-crema.svg" alt="" width="1223" height="466">
+        <span class="logotipo__texto" aria-hidden="true">MODERATO<br>STUDIO</span>
+        <span class="sr-only">Moderato Studio</span>
+      </h1>
+      <nav class="menu-inicio" data-menu-inicio aria-label="Principal" data-i18n-attr="aria-label:nav.principal">
+        <a href="#inicio" data-i18n="nav.inicio">Inicio</a>
+        <a href="#rodajes" data-i18n="nav.rodajes">Rodajes</a>
+        <a href="#contacto" data-i18n="nav.contacto">Contacto</a>
+        <button type="button" class="idioma" data-cambiar-idioma>EN</button>
+      </nav>
     </section>
 
-    <section id="estudio" class="conoce contenedor" aria-labelledby="conoce-titulo">
-      <div class="conoce__titulo revelar" id="conoce-titulo">
-        <h2 class="titulo-seccion" data-i18n="conoce.a">Conoce</h2>
-        <img class="m" src="assets/marca/m-crema.svg" alt="" aria-hidden="true" width="1223" height="466">
-        <h2 class="titulo-seccion">Moderato</h2>
-      </div>
-      <div class="conoce__texto revelar">
-        <p data-i18n="conoce.p1"><strong>Moderato</strong> es una indicación de tempo: ni deprisa ni despacio. Con medida, con intención y con el pulso justo.</p>
-        <p data-i18n="conoce.p2">Bajo ese nombre se hacen ensayos audiovisuales. Cada pieza se escribe antes de rodar, con una sola idea y sus fuentes. La música es su columna, y la imagen la sigue <strong>sin prisa</strong>, con luz cuidada y tiempo para mirar.</p>
-        <p data-i18n="conoce.p3">Lo que se ve es lo que ocurre alrededor de una obra: el estudio, los lugares, los libros y las ideas que la sostienen.</p>
-        <p class="conoce__cierre" data-i18n="conoce.p4">Esto es <strong>Moderato Studio</strong>.</p>
-      </div>
-    </section>
-
-    <section class="carrusel revelar" aria-label="Fotogramas destacados" data-i18n-attr="aria-label:carrusel.aria">
-      <div class="carrusel__pista" data-carrusel tabindex="0">
-        <figure>
-          <img src="assets/img/ep3-retrato-gafas.jpg" alt="Un joven con gafas escucha durante una conversación, con un piano al fondo" data-i18n-attr="alt:alt.ep3RetratoGafas" width="1920" height="1080" loading="lazy">
-          <figcaption class="etiqueta"><i>Mientras nadie aplaude</i> · Ep. III</figcaption>
-        </figure>
-        <figure>
-          <img src="assets/img/ep3-escucha.jpg" alt="Dos músicos sentados frente a frente en un escenario; uno escucha con los brazos cruzados" data-i18n-attr="alt:alt.ep3Escucha" width="1920" height="1080" loading="lazy">
-          <figcaption class="etiqueta"><i>Mientras nadie aplaude</i> · Ep. III</figcaption>
-        </figure>
-        <figure>
-          <img src="assets/img/rodaje-dos-pianos.jpg" alt="Dos músicos conversan sentados entre dos pianos de cola" data-i18n-attr="alt:alt.dosPianos" width="800" height="450" loading="lazy">
-          <figcaption class="etiqueta"><i>Mientras nadie aplaude</i> · Ep. I</figcaption>
-        </figure>
-        <figure>
-          <img src="assets/img/rodaje-conversacion.jpg" alt="Dos personas conversan sentadas junto a un piano de cola" data-i18n-attr="alt:alt.conversacion" width="800" height="450" loading="lazy">
-          <figcaption class="etiqueta"><i>Mientras nadie aplaude</i> · Ep. II</figcaption>
-        </figure>
-      </div>
-      <div class="carrusel__flechas">
-        <button type="button" class="flecha" data-carrusel-prev aria-label="Anterior" data-i18n-attr="aria-label:carrusel.prev">←</button>
-        <button type="button" class="flecha" data-carrusel-next aria-label="Siguiente" data-i18n-attr="aria-label:carrusel.next">→</button>
-      </div>
-    </section>
-
-    <section id="obras" class="obras contenedor" aria-labelledby="obras-titulo">
-      <h2 class="titulo-seccion revelar" id="obras-titulo" data-i18n="obras.titulo">Obras</h2>
-      <ol class="obras__lista revelar">
-        <li>
-          <a class="obra-fila" href="obras/hortus-conclusus.html">
-            <span class="obra-fila__num"><span>I</span><span class="etiqueta">Mod.</span></span>
-            <span class="obra-fila__titulo">
-              <em>Hortus conclusus</em>
-              <span class="etiqueta" data-i18n="obras.hortus.linea">Ensayo audiovisual · <i>Granada</i>, de Albéniz, estudiada en Madrid</span>
-            </span>
-            <span class="etiqueta" data-i18n="obras.estado.investigacion">En investigación</span>
-          </a>
-        </li>
-      </ol>
-    </section>
-
-    <section id="fotogramas" class="fotogramas" aria-labelledby="fotogramas-titulo">
-      <h2 class="titulo-seccion contenedor revelar" id="fotogramas-titulo" data-i18n="fotogramas.titulo">Fotogramas</h2>
-      <div class="fotogramas__marco revelar">
-        <div class="carrusel__pista fotogramas__pista" data-carrusel tabindex="0">
-          <figure>
-            <img src="assets/img/rodaje-piano.jpg" alt="Un pianista toca un piano de cola en una sala de madera" data-i18n-attr="alt:alt.piano" width="800" height="450" loading="lazy">
-            <figcaption class="etiqueta" data-i18n="fotogramas.momento">El momento musical</figcaption>
-          </figure>
-          <figure>
-            <img src="assets/img/rodaje-escucha.jpg" alt="Un hombre habla en un estudio lleno de libros y discos" data-i18n-attr="alt:alt.escucha" width="800" height="450" loading="lazy">
-            <figcaption class="etiqueta" data-i18n="fotogramas.estudio">El estudio, en primer término</figcaption>
-          </figure>
+    <section id="rodajes" class="rodajes" aria-label="Rodajes" data-i18n-attr="aria-label:nav.rodajes">
+      <article class="rodaje rodaje--ancho revelar">
+        <img src="assets/img/ep3-escucha.jpg" alt="Dos músicos sentados frente a frente en un escenario; uno escucha con los brazos cruzados" data-i18n-attr="alt:alt.ep3Escucha" width="1920" height="1080">
+        <div class="rodaje__texto">
+          <h2>Mientras nadie aplaude</h2>
+          <span class="rodaje__ep">Ep. III</span>
         </div>
+      </article>
+      <div class="rodajes__par">
+        <article class="rodaje revelar">
+          <img src="assets/img/rodaje-conversacion.jpg" alt="Dos personas conversan sentadas junto a un piano de cola" data-i18n-attr="alt:alt.conversacion" width="800" height="450" loading="lazy">
+          <div class="rodaje__texto"><span class="rodaje__ep">Ep. II</span></div>
+        </article>
+        <article class="rodaje revelar">
+          <img src="assets/img/rodaje-piano.jpg" alt="Un pianista toca un piano de cola en una sala de madera" data-i18n-attr="alt:alt.piano" width="800" height="450" loading="lazy">
+          <div class="rodaje__texto"><span class="rodaje__ep">Ep. I</span></div>
+        </article>
       </div>
     </section>
   </main>
 
-  <footer id="contacto" class="pie">
-    <img class="pie__marca-agua" src="assets/marca/m-sombra.svg" alt="" aria-hidden="true" width="1223" height="466">
-    <div class="contenedor">
-      <div class="pie__fila">
-        <div class="pie__enlaces">
-          <nav aria-label="Pie" data-i18n-attr="aria-label:nav.pie">
-            <a href="#inicio" data-i18n="nav.inicio">Inicio</a>
-            <a href="#obras" data-i18n="nav.obras">Obras</a>
-            <a href="#contacto" data-i18n="nav.contacto">Contacto</a>
-          </nav>
-          <span class="pie__sep" aria-hidden="true"></span>
-          <div class="pie__redes">
-            <a href="https://www.instagram.com/moderato.studio/">Instagram</a>
-            <a href="https://www.youtube.com/@es.moderatostudio">YouTube</a>
-            <a class="pie__correo" href="mailto:contacto@moderatostudio.com">contacto@moderatostudio.com</a>
-          </div>
-        </div>
-        <a class="logotipo" href="#inicio" aria-label="Moderato Studio">
-          <img class="m" src="assets/marca/m-sombra.svg" alt="" width="1223" height="466">
-          <span class="logotipo__texto">MODERATO<br>STUDIO</span>
-        </a>
-        <span class="pie__lema" data-i18n="pie.lema">Compuesto en tempo moderato</span>
-      </div>
-      <div class="pie__legal"><span>© <span data-anio>2026</span> Moderato Studio · Madrid</span></div>
+  <footer id="contacto" class="cierre">
+    <nav class="cierre__iconos" aria-label="Contacto y redes" data-i18n-attr="aria-label:nav.redes">
+      <a href="mailto:contacto@moderatostudio.com" aria-label="contacto@moderatostudio.com" title="contacto@moderatostudio.com">
+        <svg viewBox="0 0 32 32" aria-hidden="true"><rect x="3" y="7" width="26" height="18" rx="1.5"/><path d="M3.8 8.2 16 18 28.2 8.2"/></svg>
+      </a>
+      <a href="https://www.instagram.com/moderato.studio/" aria-label="Instagram" title="Instagram">
+        <svg viewBox="0 0 32 32" aria-hidden="true"><rect x="4.5" y="4.5" width="23" height="23" rx="6.5"/><circle cx="16" cy="16" r="5.6"/><circle cx="22.6" cy="9.4" r=".7" fill="currentColor"/></svg>
+      </a>
+      <a href="https://www.youtube.com/@es.moderatostudio" aria-label="YouTube" title="YouTube">
+        <svg viewBox="0 0 32 32" aria-hidden="true"><rect x="3" y="7" width="26" height="18" rx="5"/><path d="M13.4 12.2v7.6l6.4-3.8z"/></svg>
+      </a>
+    </nav>
+    <div class="cierre__firma">
+      <img class="m" src="assets/marca/m-crema.svg" alt="" width="1223" height="466">
+      <span class="etiqueta">© <span data-anio>2026</span> Moderato Studio, Madrid</span>
     </div>
   </footer>
 
